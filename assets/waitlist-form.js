@@ -1,0 +1,466 @@
+/* Waitlist / Drop-In Care request form — draft, not published.
+   Posts to the Google Apps Script web app (same project as booking,
+   reviews, and Ask a Groomer) when a live /exec URL is set. Until then,
+   the form opens a pre-filled email to pawsitivepetgroomer@gmail.com.
+
+   Photo uploads are resized on the device and sent only through that
+   Apps Script (saved to a Drive folder). They are hidden on the email
+   fallback, except in this local draft when previewPhotos is on so the
+   photo spot can be reviewed. The mailto fallback cannot attach photos. */
+(function () {
+  'use strict';
+
+  var MAX_PHOTOS = 3;
+  var MAX_EDGE = 1600;
+  var JPEG_QUALITY = 0.85;
+  var MAX_ORIGINAL_BYTES = 15 * 1024 * 1024;
+  var MAX_DATAURL_CHARS = 2800000;
+  var PHONE = '(801) 577-6782';
+  var EMAIL = 'pawsitivepetgroomer@gmail.com';
+
+  var compressedPhotos = [];
+
+  function liveScriptUrl(url) {
+    return /^https:\/\/script\.google\.com\//.test(url || '');
+  }
+
+  function config() {
+    var base = window.PPG_CONFIG || {};
+    var over = window.PPG_WAITLIST_CONFIG || {};
+    var cfg = {
+      scriptUrl: '',
+      previewPhotos: false,
+      phone: PHONE,
+      email: EMAIL
+    };
+    if (base.phone) cfg.phone = base.phone;
+    if (base.email) cfg.email = base.email;
+    if (liveScriptUrl(base.scriptUrl)) cfg.scriptUrl = base.scriptUrl;
+    if (typeof base.previewPhotos === 'boolean') cfg.previewPhotos = base.previewPhotos;
+    if (over.phone) cfg.phone = over.phone;
+    if (over.email) cfg.email = over.email;
+    if (liveScriptUrl(over.scriptUrl)) cfg.scriptUrl = over.scriptUrl;
+    if (typeof over.previewPhotos === 'boolean') cfg.previewPhotos = over.previewPhotos;
+    return cfg;
+  }
+
+  function val(form, name) {
+    var field = form.elements[name];
+    if (!field) return '';
+    if (field.length && field[0] && field[0].type === 'radio') {
+      for (var i = 0; i < field.length; i++) if (field[i].checked) return String(field[i].value || '').trim();
+      return '';
+    }
+    return String(field.value || '').trim();
+  }
+
+  function flags(form) {
+    var nodes = form.querySelectorAll('input[name="flags"]:checked');
+    return Array.prototype.map.call(nodes, function (n) { return n.value; });
+  }
+
+  function isDropIn(service) {
+    return /drop-?in/i.test(service || '');
+  }
+
+  function isWaitlistGroom(service) {
+    if (isDropIn(service)) return false;
+    var s = String(service || '').toLowerCase();
+    if (/training|pet sitting|sitting|book for your salon|fill-?in/.test(s)) return false;
+    return /salon|in-home|in-house|house call|groom/.test(s);
+  }
+
+  function mark(field, bad) {
+    if (!field) return;
+    field.classList.toggle('invalid', !!bad);
+    field.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
+
+  function updateServiceUi(form) {
+    var service = val(form, 'service');
+    var submit = form.querySelector('#book-submit');
+    var status = form.querySelector('#form-status');
+    var hint = form.querySelector('#size-hint');
+    var eyebrow = document.getElementById('book-eyebrow');
+    if (isDropIn(service)) {
+      if (submit) submit.textContent = 'Request Drop-In Care';
+      if (status && !status.dataset.busy) {
+        status.textContent = 'Drop-In Care is now booking. I will get back to you to set up a visit. Prefer to talk? Call or text ' + PHONE + '.';
+      }
+      if (hint) hint.textContent = 'Drop-In Care is for small dogs, 20 lb and under, and is now booking.';
+    } else if (isWaitlistGroom(service)) {
+      if (submit) submit.textContent = 'Join the Waitlist';
+      if (status && !status.dataset.busy) {
+        status.textContent = 'In-salon and in-home grooming are currently booked. This form adds you to the waitlist. Prefer to talk? Call or text ' + PHONE + '.';
+      }
+      if (hint) hint.textContent = 'In-home grooming is for small dogs, 20 lb and under. In-salon and in-home grooming are currently booked — this form adds you to the waitlist.';
+    } else {
+      if (submit) submit.textContent = service ? 'Send Request' : 'Join the Waitlist';
+      if (status && !status.dataset.busy) {
+        status.textContent = 'In-salon and in-home grooming are currently booked. Drop-In Care is now booking. Prefer to talk? Call or text ' + PHONE + '.';
+      }
+      if (hint) hint.textContent = 'In-home grooming and Drop-In Care are for small dogs, 20 lb and under. In-salon and in-home grooming are currently booked — this form adds you to the waitlist for those services.';
+    }
+  }
+
+  function preselectFromQuery(form) {
+    var params = new URLSearchParams(window.location.search || '');
+    var wanted = params.get('service') || '';
+    var sel = form.elements.service;
+    if (!wanted || !sel) return;
+    var match = Array.prototype.find.call(sel.options, function (o) {
+      return o.value === wanted || o.value.toLowerCase().indexOf(wanted.toLowerCase()) !== -1;
+    });
+    if (match) sel.value = match.value;
+  }
+
+  function isAllowedImage(file) {
+    var t = (file.type || '').toLowerCase();
+    var n = (file.name || '').toLowerCase();
+    if (/^image\/(jpeg|jpg|pjpeg|png|webp|heic|heif)$/.test(t)) return true;
+    if (/\.(jpe?g|png|webp|heic|heif)$/.test(n)) return true;
+    return false;
+  }
+
+  function isHeic(file) {
+    var t = (file.type || '').toLowerCase();
+    var n = (file.name || '').toLowerCase();
+    return t.indexOf('heic') !== -1 || t.indexOf('heif') !== -1 || /\.(heic|heif)$/.test(n);
+  }
+
+  function heicError(file) {
+    if (isHeic(file)) {
+      return new Error('This iPhone photo (HEIC) couldn’t be read in this browser. Please try JPEG, PNG, or WebP, or add the photo in Safari on an iPhone.');
+    }
+    return new Error('That photo could not be read. Please try a JPEG, PNG, or WebP.');
+  }
+
+  function loadImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        if (typeof createImageBitmap === 'function') {
+          createImageBitmap(file).then(resolve).catch(function () { reject(heicError(file)); });
+        } else {
+          reject(heicError(file));
+        }
+      };
+      img.src = url;
+    });
+  }
+
+  function encodeJpeg(img, edge, quality) {
+    var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    if (!w || !h) throw new Error('That photo could not be read. Please try another.');
+    if (w > edge || h > edge) {
+      if (w >= h) { h = Math.round(h * edge / w); w = edge; }
+      else { w = Math.round(w * edge / h); h = edge; }
+    }
+    var canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    return canvas.toDataURL('image/jpeg', quality);
+  }
+
+  function compressImage(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file || !isAllowedImage(file)) {
+        reject(new Error('Please choose a JPEG, PNG, WebP, or HEIC photo.'));
+        return;
+      }
+      if (file.size > MAX_ORIGINAL_BYTES) {
+        reject(new Error('That photo is larger than 15 MB. Please choose a smaller picture.'));
+        return;
+      }
+      loadImage(file).then(function (img) {
+        var attempts = [
+          { edge: MAX_EDGE, quality: JPEG_QUALITY },
+          { edge: MAX_EDGE, quality: 0.72 },
+          { edge: 1200, quality: 0.7 },
+          { edge: 1200, quality: 0.55 }
+        ];
+        var dataUrl = '';
+        var i;
+        for (i = 0; i < attempts.length; i++) {
+          dataUrl = encodeJpeg(img, attempts[i].edge, attempts[i].quality);
+          if (dataUrl && dataUrl.length <= MAX_DATAURL_CHARS) break;
+        }
+        if (!dataUrl || dataUrl.indexOf('data:image/jpeg') !== 0) {
+          reject(new Error('That photo could not be prepared. Please try another.'));
+          return;
+        }
+        if (dataUrl.length > MAX_DATAURL_CHARS) {
+          reject(new Error('A photo was still too large after shrinking. Please try a smaller picture.'));
+          return;
+        }
+        resolve(dataUrl);
+      }).catch(function (err) {
+        reject(err instanceof Error ? err : heicError(file));
+      });
+    });
+  }
+
+  function renderPhotoPreviews() {
+    var previews = document.getElementById('wl-photo-previews');
+    if (!previews) return;
+    if (!compressedPhotos.length) {
+      previews.hidden = true;
+      previews.innerHTML = '';
+      return;
+    }
+    previews.hidden = false;
+    previews.innerHTML = compressedPhotos.map(function (src, i) {
+      return '<figure><img src="' + src + '" alt="Dog photo ' + (i + 1) + ' ready to send">' +
+        '<button type="button" class="wl-photo-remove" data-i="' + i + '" aria-label="Remove photo ' + (i + 1) + '">&times;</button></figure>';
+    }).join('');
+  }
+
+  function bindPhotoInput(form, status) {
+    var input = form.querySelector('#wl-photos');
+    var previews = form.querySelector('#wl-photo-previews');
+    if (!input || !previews) return;
+    input.setAttribute('aria-describedby', 'wl-photo-note');
+    input.setAttribute('aria-labelledby', 'wl-photos-label');
+    previews.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.wl-photo-remove');
+      if (!btn) return;
+      compressedPhotos.splice(Number(btn.getAttribute('data-i')), 1);
+      renderPhotoPreviews();
+    });
+    input.addEventListener('change', function () {
+      var files = Array.prototype.slice.call(input.files || [], 0);
+      input.value = '';
+      var room = MAX_PHOTOS - compressedPhotos.length;
+      if (room <= 0) {
+        status.textContent = 'You can add up to 3 photos.';
+        return;
+      }
+      if (files.length > room) {
+        files = files.slice(0, room);
+        status.textContent = 'Only the first ' + room + ' photo' + (room === 1 ? '' : 's') + ' could be added (3 is the limit).';
+      }
+      files.reduce(function (chain, file) {
+        return chain.then(function () {
+          return compressImage(file).then(function (dataUrl) {
+            compressedPhotos.push(dataUrl);
+            renderPhotoPreviews();
+          });
+        });
+      }, Promise.resolve()).catch(function (err) {
+        status.textContent = err.message || 'That photo could not be added.';
+      });
+    });
+  }
+
+  function mailtoBody(payload, photosOmitted) {
+    var lines = [
+      'Name: ' + payload.name,
+      'Phone: ' + payload.phone,
+      'Email: ' + payload.email,
+      'City: ' + payload.city,
+      'Preferred contact: ' + payload.preferredContact,
+      'Pet: ' + payload.petName,
+      'Breed: ' + payload.breed,
+      'Age: ' + payload.age,
+      'Weight: ' + payload.weight,
+      'Coat: ' + payload.coat,
+      'Size: ' + payload.size,
+      'Service: ' + payload.service,
+      'Preferred day/time: ' + payload.preferred,
+      'Needs: ' + (payload.flags || []).join(', '),
+      'Vaccination: ' + payload.vaccination,
+      '',
+      'What they are hoping for:',
+      payload.lookingFor || '',
+      '',
+      'Health notes for grooming (advice only — do not diagnose or treat):',
+      payload.healthNotes || '',
+      '',
+      'Other notes:',
+      payload.notes || ''
+    ];
+    if (photosOmitted) {
+      lines.push('', 'Photos: the client selected photos, but email cannot attach them. Please ask them to text a picture to ' + PHONE + '.');
+    }
+    return lines.join('\n');
+  }
+
+  function postScript(url, payload) {
+    return fetch(url, {
+      method: 'POST',
+      mode: 'cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = {};
+        try { data = JSON.parse(text); } catch (e) { data = {}; }
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || 'Something went wrong. Please call or text ' + PHONE + '.');
+        }
+        return data;
+      });
+    });
+  }
+
+  function onReady() {
+    var form = document.getElementById('booking-form');
+    if (!form) return;
+    var status = document.getElementById('form-status');
+    var cfg = config();
+    var photosEnabled = liveScriptUrl(cfg.scriptUrl) || cfg.previewPhotos;
+    var wrap = document.getElementById('wl-photos-wrap');
+    if (wrap) wrap.hidden = !photosEnabled;
+
+    preselectFromQuery(form);
+    updateServiceUi(form);
+    var sel = form.elements.service;
+    if (sel) sel.addEventListener('change', function () { updateServiceUi(form); });
+
+    document.querySelectorAll('[data-service]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (sel) {
+          var wanted = b.getAttribute('data-service') || '';
+          var match = Array.prototype.find.call(sel.options, function (o) {
+            return o.value === wanted || o.value.toLowerCase().indexOf(wanted.toLowerCase()) !== -1;
+          });
+          if (match) sel.value = match.value;
+          sel.classList.remove('invalid');
+          updateServiceUi(form);
+        }
+        setTimeout(function () {
+          var n = document.getElementById('f-name');
+          if (n) n.focus({ preventScroll: true });
+        }, 600);
+      });
+    });
+
+    if (photosEnabled) bindPhotoInput(form, status);
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      status.dataset.busy = '';
+      delete status.dataset.busy;
+
+      if (val(form, 'website')) {
+        status.textContent = 'Thanks! I will be in touch.';
+        return;
+      }
+
+      var ok = true, first = null;
+      function fail(field) {
+        mark(field, true);
+        ok = false;
+        first = first || field;
+      }
+
+      form.querySelectorAll('.invalid').forEach(function (el) {
+        el.classList.remove('invalid');
+        el.removeAttribute('aria-invalid');
+      });
+
+      var name = val(form, 'name');
+      var phone = val(form, 'phone');
+      var email = val(form, 'email');
+      var city = val(form, 'city');
+      var contact = val(form, 'preferredContact');
+      var petName = val(form, 'petName') || val(form, 'dog');
+      var breed = val(form, 'breed');
+      var service = val(form, 'service');
+
+      if (!name) fail(form.elements.name);
+      if (phone.replace(/\D/g, '').length < 10) fail(form.elements.phone);
+      if (!city) fail(form.elements.city);
+      if (!petName) fail(form.elements.petName || form.elements.dog);
+      if (!breed) fail(form.elements.breed);
+      if (!service) fail(form.elements.service);
+      if (email && !/^\S+@\S+\.\S+$/.test(email)) fail(form.elements.email);
+      if (contact === 'Email' && !/^\S+@\S+\.\S+$/.test(email)) fail(form.elements.email);
+
+      if (!ok) {
+        status.textContent = 'Please fill in the highlighted fields.';
+        if (first) first.focus();
+        return;
+      }
+
+      var payload = {
+        type: isDropIn(service) ? 'drop-in' : (isWaitlistGroom(service) ? 'waitlist' : 'lead'),
+        source: 'Website waitlist form',
+        name: name,
+        phone: phone,
+        email: email,
+        city: city,
+        preferredContact: contact,
+        petName: petName,
+        breed: breed,
+        age: val(form, 'age'),
+        weight: val(form, 'weight'),
+        coat: val(form, 'coat'),
+        size: val(form, 'size'),
+        service: service,
+        serviceText: service,
+        preferred: val(form, 'preferred'),
+        flags: flags(form),
+        lookingFor: val(form, 'lookingFor'),
+        healthNotes: val(form, 'healthNotes'),
+        vaccination: val(form, 'vaccination'),
+        notes: val(form, 'notes'),
+        photos: liveScriptUrl(cfg.scriptUrl) ? compressedPhotos.slice(0, MAX_PHOTOS) : []
+      };
+
+      if (liveScriptUrl(cfg.scriptUrl)) {
+        status.dataset.busy = '1';
+        status.textContent = 'Sending your request…';
+        var submit = form.querySelector('#book-submit');
+        if (submit) submit.disabled = true;
+        postScript(cfg.scriptUrl, payload).then(function (data) {
+          var ref = data && data.ref ? ' Your reference is ' + data.ref + '.' : '';
+          if (isDropIn(service)) {
+            status.textContent = 'Thanks! I got your Drop-In Care request and will be in touch to set up a visit.' + ref + ' You can also call or text ' + PHONE + '.';
+          } else if (isWaitlistGroom(service)) {
+            status.textContent = 'Thanks! You’re on the waitlist.' + ref + ' I’ll be in touch when a spot opens. You can also call or text ' + PHONE + '.';
+          } else {
+            status.textContent = 'Thanks! I got your request and will get back to you soon.' + ref + ' You can also call or text ' + PHONE + '.';
+          }
+          form.reset();
+          compressedPhotos = [];
+          renderPhotoPreviews();
+          if (form.elements.preferredContact && form.elements.preferredContact.value === '') {
+            var textOpt = form.querySelector('input[name="preferredContact"][value="Text"]');
+            if (textOpt) textOpt.checked = true;
+          }
+          updateServiceUi(form);
+        }).catch(function (err) {
+          status.textContent = (err && err.message) ? err.message : ('Something went wrong. Please call or text ' + PHONE + '.');
+        }).then(function () {
+          delete status.dataset.busy;
+          if (submit) submit.disabled = false;
+        });
+        return;
+      }
+
+      var subject = (isDropIn(service) ? 'Drop-In Care request: ' : (isWaitlistGroom(service) ? 'Waitlist request: ' : 'Request: ')) +
+        petName + ' (' + service + ')';
+      var photosOmitted = photosEnabled && compressedPhotos.length > 0;
+      window.location.href = 'mailto:' + encodeURIComponent(cfg.email) +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(mailtoBody(payload, photosOmitted));
+      status.textContent = photosOmitted
+        ? 'Opening your email app. Photos cannot be attached this way — please text a picture to ' + PHONE + ' after you send the email. If nothing happens, email ' + cfg.email + ' or call or text ' + PHONE + '.'
+        : 'Opening your email app. If nothing happens, email ' + cfg.email + ' or call or text ' + PHONE + '.';
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady);
+  else onReady();
+})();

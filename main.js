@@ -21,32 +21,5 @@
     });
   }
   var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
-  var form=document.getElementById('booking-form'),status=document.getElementById('form-status');
-  var sel=document.getElementById('f-service');
-  document.querySelectorAll('[data-service]').forEach(function(b){
-    b.addEventListener('click',function(){
-      if(sel){sel.value=b.getAttribute('data-service');sel.classList.remove('invalid');}
-      setTimeout(function(){var n=document.getElementById('f-name');if(n)n.focus({preventScroll:true});},600);
-    });
-  });
-  if(form){
-    form.addEventListener('submit',function(ev){
-      ev.preventDefault();
-      var ok=true,first=null;
-      form.querySelectorAll('[required]').forEach(function(f){
-        var bad=!f.value.trim()||(f.type==='tel'&&f.value.replace(/\D/g,'').length<10);
-        f.classList.toggle('invalid',bad); f.setAttribute('aria-invalid',bad);
-        if(bad){ok=false;first=first||f;}
-      });
-      if(!ok){status.textContent='Please fill in the highlighted fields.';first.focus();return;}
-      var em=form.elements.email;
-      if(em.value.trim()&&!/^\S+@\S+\.\S+$/.test(em.value)){em.classList.add('invalid');status.textContent='Please check your email address, or leave it blank.';em.focus();return;}
-      em.classList.remove('invalid');
-      var v=function(n){var el=form.elements[n];return el?((el.value||'')+'').trim():'';};
-      var subject='Booking request: '+v('dog')+' ('+v('service')+')';
-      var body=['Name: '+v('name'),'Email: '+v('email'),'Phone: '+v('phone'),'Pet: '+v('dog'),'Breed: '+v('breed'),'Size: '+v('size'),'Service: '+v('service'),'Preferred day/time: '+v('preferred'),'','Notes:',v('notes')].join('\n');
-      window.location.href='mailto:pawsitivepetgroomer@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-      status.textContent='Opening your email app. If nothing happens, email pawsitivepetgroomer@gmail.com or call or text (801) 577-6782.';
-    });
-  }
+  // Waitlist / booking form is handled in assets/waitlist-form.js
 })();
