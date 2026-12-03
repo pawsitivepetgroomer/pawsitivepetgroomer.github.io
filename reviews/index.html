@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client Reviews | Jessica Jean Pawsitivepetgroomer</title>
+  <meta name="description" content="Kind words from clients of Jessica Jean Pawsitivepetgroomer. Share your pup's story. Every review is read and approved before it appears on the site.">
+  <meta name="theme-color" content="#2F4A3F">
+  <link rel="canonical" href="https://pawsitivepetgroomer.com/reviews/">
+  <meta property="og:title" content="Client Reviews | Jessica Jean Pawsitivepetgroomer">
+  <meta property="og:description" content="Share your pup's story. Every review is read and approved before it appears.">
+  <meta property="og:url" content="https://pawsitivepetgroomer.com/reviews/">
+  <meta property="og:image" content="https://pawsitivepetgroomer.com/assets/img/happy-doodle-tongue.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Jessica Jean Pawsitivepetgroomer, home">
+        <img src="/assets/logo.svg" alt="" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name">Jessica Jean</span>
+          <span class="brand-sub">Pawsitivepetgroomer</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/index.html#about">About</a></li>
+          <li><a href="/index.html#specialties">Specialties</a></li>
+          <li><a href="/index.html#services">Services</a></li>
+          <li><a href="/index.html#pricing">Pricing</a></li>
+          <li><a href="/index.html#fill-in">For Salons</a></li>
+          <li><a href="/index.html#faq">FAQ</a></li>
+          <li><a href="/reviews/" aria-current="page">Reviews</a></li>
+          <li><a href="/supplies/">Supplies</a></li>
+          <li><a class="btn btn-sm btn-primary" href="/index.html#book">Join the Waitlist</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section reviews-page" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Kind words</p>
+          <h1>Client <em>Reviews</em></h1>
+          <p>I read every review myself, and nothing appears here until I approve it. If I have had the joy of grooming your pup, I would love to hear how it went.</p>
+          <p><a class="btn btn-primary" href="#leave-a-review">Leave a Review</a></p>
+        </div>
+
+        <div class="reviews-summary reveal" id="reviews-summary" hidden>
+          <p class="reviews-average" id="reviews-average"></p>
+        </div>
+
+        <div class="reviews-grid" id="reviews-list"></div>
+
+        <p class="reviews-empty" id="reviews-empty">Be the first to share your pup's story! <a href="#leave-a-review">Leave a Review</a></p>
+      </div>
+    </section>
+
+    <section class="section meet-pups" id="meet-our-pups">
+      <div class="container">
+        <div class="meet-pups-teaser reveal">
+          <figure class="meet-pups-photo">
+            <img src="/assets/img/cream-pup-tongue.webp" width="720" height="720" alt="One of Jessica's recent grooms, a cream-colored puppy with a happy open-mouthed expression.">
+          </figure>
+          <div class="meet-pups-copy">
+            <p class="eyebrow">Coming next</p>
+            <h2>Meet Our Pups</h2>
+            <p>A public gallery of approved pup photos is next, showing only the photos I approve. You'll be able to choose which parts of a dog's profile stay private, and I'll always be able to see the full profile.</p>
+            <p class="small">The photo here is from my own gallery, as a taste of the look. No client pups will appear until their people say yes and I approve the photo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section leave-review book" id="leave-a-review">
+      <div class="container review-form-grid">
+        <div class="book-copy reveal">
+          <p class="eyebrow">Share your story</p>
+          <h2>Leave a <span class="hl-under">Review</span></h2>
+          <p>Thank you for taking a moment to write about your pup's groom. Your first name and last initial are what guests will see. Your email stays private, and I read every review before it appears on the site.</p>
+          <p>You are welcome to add up to three photos. Please only share pictures you are happy for me to show on the website and on social media.</p>
+          <p class="small">House calls and salon spots are currently booked. Call or text <a href="tel:+18015776782">(801) 577-6782</a> to join the waitlist.</p>
+        </div>
+
+        <form class="book-form review-form reveal" id="review-form" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="r-first">First name</label>
+              <input id="r-first" name="firstName" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="r-last">Last initial</label>
+              <input id="r-last" name="lastInitial" maxlength="1" autocomplete="family-name" required aria-describedby="r-last-hint">
+              <p class="field-hint" id="r-last-hint">Shown publicly as, for example, Jessica T.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="r-dog">Dog's name</label>
+            <input id="r-dog" name="dog" required>
+          </div>
+          <fieldset class="field star-field">
+            <legend>Your rating</legend>
+            <div class="star-picker" role="radiogroup" aria-label="Rating, 1 to 5 stars">
+              <input type="radio" id="star5" name="stars" value="5" required>
+              <label for="star5" title="5 stars"><span aria-hidden="true">★</span><span class="sr-only">5 stars</span></label>
+              <input type="radio" id="star4" name="stars" value="4">
+              <label for="star4" title="4 stars"><span aria-hidden="true">★</span><span class="sr-only">4 stars</span></label>
+              <input type="radio" id="star3" name="stars" value="3">
+              <label for="star3" title="3 stars"><span aria-hidden="true">★</span><span class="sr-only">3 stars</span></label>
+              <input type="radio" id="star2" name="stars" value="2">
+              <label for="star2" title="2 stars"><span aria-hidden="true">★</span><span class="sr-only">2 stars</span></label>
+              <input type="radio" id="star1" name="stars" value="1">
+              <label for="star1" title="1 star"><span aria-hidden="true">★</span><span class="sr-only">1 star</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="r-text">Your review</label>
+            <textarea id="r-text" name="text" rows="5" required placeholder="How did the groom go? How did your pup feel?"></textarea>
+          </div>
+          <div class="field">
+            <label for="r-photos">Photos <span class="opt">(optional, up to 3)</span></label>
+            <input id="r-photos" name="photos" type="file" accept="image/*" multiple aria-describedby="r-photos-hint">
+            <p class="field-hint" id="r-photos-hint">Pictures are resized on your device before they are sent.</p>
+            <div class="photo-previews" id="photo-previews" hidden></div>
+          </div>
+          <div class="field">
+            <label for="r-email">Email <span class="opt">(optional, private, never shown)</span></label>
+            <input id="r-email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="r-website">Leave this blank</label>
+            <input id="r-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field field-check">
+            <label>
+              <input id="r-consent" name="consent" type="checkbox" value="yes" required>
+              <span>I give Jessica Jean LLC permission to show my review and photos on the website and on social media.</span>
+            </label>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Submit your review</button>
+          <p class="form-hint" id="review-status" role="status" aria-live="polite">I read every review, and it will appear on the site once I approve it.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-light" href="/"><img src="/assets/logo.svg" alt="" width="44" height="44"><span class="brand-text"><span class="brand-name">Jessica Jean</span><span class="brand-sub">Pawsitivepetgroomer</span></span></a>
+        <div class="orig-logos">
+          <figure class="orig-logo"><img src="/assets/img/original-logo-winged-paw.webp" width="400" height="313" loading="lazy" alt="Original Jessica-Jean Pawsitive Pet Groomer LLC winged paw logo"></figure>
+          <figure class="orig-logo orig-logo-sq"><img src="/assets/img/original-logo-butterfly.webp" width="320" height="320" loading="lazy" alt="Jessica Jean Pet Grooming butterfly and scissors logo"></figure>
+          <p class="orig-cap">Original logos</p>
+        </div>
+        <p class="footer-tag"><em>Making new best friends.</em> Going Above and Beyond Dog Grooming.<br>26 years of professional grooming in Utah.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/index.html#about">About</a></li>
+          <li><a href="/index.html#services">Services</a></li>
+          <li><a href="/index.html#pricing">Pricing &amp; Policies</a></li>
+          <li><a href="/salon-prices.html">In-Salon Prices</a></li>
+          <li><a href="/supplies/">Supplies</a></li>
+          <li><a href="/index.html#gallery">Gallery</a></li>
+          <li><a href="/reviews/">Reviews</a></li>
+          <li><a href="/index.html#fill-in">Fill-in for Salons</a></li>
+          <li><a href="/index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+18015776782">Call (801) 577-6782</a></li>
+          <li><a href="sms:+18015776782">Text (801) 577-6782</a></li>
+          <li><a href="mailto:pawsitivepetgroomer@gmail.com">pawsitivepetgroomer@gmail.com</a></li>
+          <li><a href="/reviews/#leave-a-review">Leave a review</a></li>
+          <li>Utah</li>
+        </ul>
+        <div class="social social-foot">
+            <a href="https://facebook.com/JessicaJeanLLC" target="_blank" rel="noopener" aria-label="Facebook: Jessica Jean LLC"><svg viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+            <a href="https://instagram.com/jessicajeanllc" target="_blank" rel="noopener" aria-label="Instagram: @jessicajeanllc"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+          </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Jessica Jean LLC, dba Jessica Jean Pawsitivepetgroomer. Owner: Jessica Jean TerraNova. All rights reserved.</p>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Quick contact">
+    <a href="tel:+18015776782"><span aria-hidden="true">☎</span>Call</a>
+    <a href="sms:+18015776782"><span aria-hidden="true">✆</span>Text</a>
+    <a href="/index.html#book" class="mb-book"><span aria-hidden="true">✂</span>Waitlist</a>
+  </nav>
+
+  <script src="/main.js" defer></script>
+  <script src="/reviews/reviews.js" defer></script>
+</body>
+</html>
