@@ -1,0 +1,834 @@
+{
+  "updated": "2026-12-03",
+  "amazonTag": "pawsitivepetg-20",
+  "disclosure": "As an Amazon Associate I earn from qualifying purchases. #ad",
+  "vetNote": "These are grooming picks only. I don't diagnose or treat. If you have any skin concerns, please check with your vet.",
+  "groups": [
+    "Brushing",
+    "Bathing",
+    "Skin & Coat",
+    "Paws & Nails"
+  ],
+  "coats": {
+    "smooth": {
+      "label": "Smooth / short",
+      "hint": "Short, close-lying hair (Lab, Beagle, Pug)",
+      "tip": "Short coats still shed, and they love a good rub-down. A soft rubber brush feels like a massage and lifts loose hair before it ends up on your couch."
+    },
+    "double": {
+      "label": "Double coat",
+      "hint": "Soft undercoat plus a top coat (Husky, Golden, Shepherd)",
+      "tip": "Double coats have a soft layer underneath and a longer layer on top. Brush slowly and gently all the way down to the skin, and use a light hand with the rake."
+    },
+    "curly": {
+      "label": "Curly / poodle-type",
+      "hint": "Tight curls or waves (Poodle, Doodle, Bichon)",
+      "tip": "Curls love to tangle close to the skin. Brush in small sections all the way down, then run a comb through to check. Short and often beats long and rare."
+    },
+    "silky": {
+      "label": "Long / silky",
+      "hint": "Flowing, soft hair (Shih Tzu, Maltese, Yorkie)",
+      "tip": "Long silky coats tangle behind the ears, under the legs, and around the collar. Spritz a little detangler, then brush from the ends up toward the skin."
+    },
+    "wire": {
+      "label": "Wire / wiry",
+      "hint": "Rough, crisp hair (Schnauzer, Terrier)",
+      "tip": "Wire coats feel rougher and crisper. Brush with light hands and keep up with regular grooms so the coat stays comfortable."
+    },
+    "hairless": {
+      "label": "Hairless",
+      "hint": "Little or no coat (Chinese Crested)",
+      "tip": "Hairless pups still need coat-and-skin care. Use soft, gentle touches, a mild shampoo, and a wipe-down between baths."
+    }
+  },
+  "skins": {
+    "normal": {
+      "label": "Normal",
+      "hint": "No special concerns"
+    },
+    "dry": {
+      "label": "Dry / flaky",
+      "hint": "Looks or feels dry"
+    },
+    "sensitive": {
+      "label": "Sensitive",
+      "hint": "Easily bothered by products"
+    },
+    "oily": {
+      "label": "Oily",
+      "hint": "Coat gets greasy-feeling fast"
+    }
+  },
+  "sizes": {
+    "small": "Small (20 lb & under)",
+    "medium": "Medium (20–50 lb)",
+    "large": "Large (50+ lb)"
+  },
+  "breeds": [
+    {
+      "name": "Affenpinscher",
+      "coat": "wire",
+      "size": "small"
+    },
+    {
+      "name": "Afghan Hound",
+      "coat": "silky",
+      "size": "large"
+    },
+    {
+      "name": "Airedale Terrier",
+      "coat": "wire",
+      "size": "medium"
+    },
+    {
+      "name": "Akita",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "Alaskan Malamute",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "American Eskimo Dog",
+      "coat": "double",
+      "size": "medium"
+    },
+    {
+      "name": "Aussiedoodle",
+      "coat": "curly",
+      "size": "medium"
+    },
+    {
+      "name": "Australian Cattle Dog",
+      "coat": "smooth",
+      "size": "medium"
+    },
+    {
+      "name": "Australian Shepherd",
+      "coat": "double",
+      "size": "medium"
+    },
+    {
+      "name": "Basenji",
+      "coat": "smooth",
+      "size": "medium"
+    },
+    {
+      "name": "Basset Hound",
+      "coat": "smooth",
+      "size": "medium"
+    },
+    {
+      "name": "Beagle",
+      "coat": "smooth",
+      "size": "medium"
+    },
+    {
+      "name": "Belgian Malinois",
+      "coat": "smooth",
+      "size": "large"
+    },
+    {
+      "name": "Bernedoodle",
+      "coat": "curly",
+      "size": "large"
+    },
+    {
+      "name": "Bernese Mountain Dog",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "Bichon Frise",
+      "coat": "curly",
+      "size": "small"
+    },
+    {
+      "name": "Bloodhound",
+      "coat": "smooth",
+      "size": "large"
+    },
+    {
+      "name": "Border Collie",
+      "coat": "double",
+      "size": "medium"
+    },
+    {
+      "name": "Border Terrier",
+      "coat": "wire",
+      "size": "small"
+    },
+    {
+      "name": "Boston Terrier",
+      "coat": "smooth",
+      "size": "small"
+    },
+    {
+      "name": "Boxer",
+      "coat": "smooth",
+      "size": "large"
+    },
+    {
+      "name": "Brittany",
+      "coat": "silky",
+      "size": "medium"
+    },
+    {
+      "name": "Bull Terrier",
+      "coat": "smooth",
+      "size": "medium"
+    },
+    {
+      "name": "Bulldog (English)",
+      "coat": "smooth",
+      "size": "medium"
+    },
+    {
+      "name": "Cairn Terrier",
+      "coat": "wire",
+      "size": "small"
+    },
+    {
+      "name": "Cavalier King Charles Spaniel",
+      "coat": "silky",
+      "size": "small"
+    },
+    {
+      "name": "Cavapoo",
+      "coat": "curly",
+      "size": "small"
+    },
+    {
+      "name": "Chesapeake Bay Retriever",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "Chihuahua (long coat)",
+      "coat": "silky",
+      "size": "small"
+    },
+    {
+      "name": "Chihuahua (smooth coat)",
+      "coat": "smooth",
+      "size": "small"
+    },
+    {
+      "name": "Chinese Crested",
+      "coat": "hairless",
+      "size": "small"
+    },
+    {
+      "name": "Chow Chow",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "Cockapoo",
+      "coat": "curly",
+      "size": "small"
+    },
+    {
+      "name": "Cocker Spaniel",
+      "coat": "silky",
+      "size": "medium"
+    },
+    {
+      "name": "Collie",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "Corgi (Pembroke Welsh)",
+      "coat": "double",
+      "size": "small"
+    },
+    {
+      "name": "Dachshund (long-haired)",
+      "coat": "silky",
+      "size": "small"
+    },
+    {
+      "name": "Dachshund (smooth)",
+      "coat": "smooth",
+      "size": "small"
+    },
+    {
+      "name": "Dachshund (wire-haired)",
+      "coat": "wire",
+      "size": "small"
+    },
+    {
+      "name": "Dalmatian",
+      "coat": "smooth",
+      "size": "large"
+    },
+    {
+      "name": "Doberman Pinscher",
+      "coat": "smooth",
+      "size": "large"
+    },
+    {
+      "name": "English Springer Spaniel",
+      "coat": "silky",
+      "size": "medium"
+    },
+    {
+      "name": "French Bulldog",
+      "coat": "smooth",
+      "size": "small"
+    },
+    {
+      "name": "German Shepherd",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "German Shorthaired Pointer",
+      "coat": "smooth",
+      "size": "large"
+    },
+    {
+      "name": "Giant Schnauzer",
+      "coat": "wire",
+      "size": "large"
+    },
+    {
+      "name": "Golden Retriever",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "Goldendoodle",
+      "coat": "curly",
+      "size": "medium"
+    },
+    {
+      "name": "Great Dane",
+      "coat": "smooth",
+      "size": "large"
+    },
+    {
+      "name": "Great Pyrenees",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "Greyhound",
+      "coat": "smooth",
+      "size": "large"
+    },
+    {
+      "name": "Havanese",
+      "coat": "silky",
+      "size": "small"
+    },
+    {
+      "name": "Irish Setter",
+      "coat": "silky",
+      "size": "large"
+    },
+    {
+      "name": "Italian Greyhound",
+      "coat": "smooth",
+      "size": "small"
+    },
+    {
+      "name": "Jack Russell Terrier (broken/wire)",
+      "coat": "wire",
+      "size": "small"
+    },
+    {
+      "name": "Jack Russell Terrier (smooth)",
+      "coat": "smooth",
+      "size": "small"
+    },
+    {
+      "name": "Labradoodle",
+      "coat": "curly",
+      "size": "medium"
+    },
+    {
+      "name": "Labrador Retriever",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "Lhasa Apso",
+      "coat": "silky",
+      "size": "small"
+    },
+    {
+      "name": "Maltese",
+      "coat": "silky",
+      "size": "small"
+    },
+    {
+      "name": "Maltipoo",
+      "coat": "curly",
+      "size": "small"
+    },
+    {
+      "name": "Miniature Pinscher",
+      "coat": "smooth",
+      "size": "small"
+    },
+    {
+      "name": "Miniature Schnauzer",
+      "coat": "wire",
+      "size": "small"
+    },
+    {
+      "name": "Newfoundland",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "Papillon",
+      "coat": "silky",
+      "size": "small"
+    },
+    {
+      "name": "Pekingese",
+      "coat": "double",
+      "size": "small"
+    },
+    {
+      "name": "Pit Bull / American Staffordshire",
+      "coat": "smooth",
+      "size": "medium"
+    },
+    {
+      "name": "Pomeranian",
+      "coat": "double",
+      "size": "small"
+    },
+    {
+      "name": "Poodle (Miniature)",
+      "coat": "curly",
+      "size": "small"
+    },
+    {
+      "name": "Poodle (Standard)",
+      "coat": "curly",
+      "size": "large"
+    },
+    {
+      "name": "Poodle (Toy)",
+      "coat": "curly",
+      "size": "small"
+    },
+    {
+      "name": "Portuguese Water Dog",
+      "coat": "curly",
+      "size": "medium"
+    },
+    {
+      "name": "Pug",
+      "coat": "smooth",
+      "size": "small"
+    },
+    {
+      "name": "Rhodesian Ridgeback",
+      "coat": "smooth",
+      "size": "large"
+    },
+    {
+      "name": "Rottweiler",
+      "coat": "smooth",
+      "size": "large"
+    },
+    {
+      "name": "Saint Bernard",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "Samoyed",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "Schnoodle",
+      "coat": "curly",
+      "size": "medium"
+    },
+    {
+      "name": "Scottish Terrier",
+      "coat": "wire",
+      "size": "small"
+    },
+    {
+      "name": "Shetland Sheepdog",
+      "coat": "double",
+      "size": "small"
+    },
+    {
+      "name": "Shiba Inu",
+      "coat": "double",
+      "size": "medium"
+    },
+    {
+      "name": "Shih Tzu",
+      "coat": "silky",
+      "size": "small"
+    },
+    {
+      "name": "Siberian Husky",
+      "coat": "double",
+      "size": "large"
+    },
+    {
+      "name": "Soft Coated Wheaten Terrier",
+      "coat": "curly",
+      "size": "medium"
+    },
+    {
+      "name": "Standard Schnauzer",
+      "coat": "wire",
+      "size": "medium"
+    },
+    {
+      "name": "Vizsla",
+      "coat": "smooth",
+      "size": "large"
+    },
+    {
+      "name": "Weimaraner",
+      "coat": "smooth",
+      "size": "large"
+    },
+    {
+      "name": "Westie (West Highland White Terrier)",
+      "coat": "wire",
+      "size": "small"
+    },
+    {
+      "name": "Whippet",
+      "coat": "smooth",
+      "size": "medium"
+    },
+    {
+      "name": "Yorkshire Terrier",
+      "coat": "silky",
+      "size": "small"
+    },
+    {
+      "name": "Mixed / Other",
+      "coat": "",
+      "size": ""
+    }
+  ],
+  "products": {
+    "lickmat": {
+      "id": "lickmat",
+      "name": "Lick mat",
+      "brand": "LickiMat",
+      "asin": "B072C643XV",
+      "url": "https://www.amazon.com/dp/B072C643XV/?tag=pawsitivepetg-20",
+      "why": "A lick mat can keep a dog busy during a bath, a brush, or a nail trim. Stay with your dog, and take it away if they try to chew it.",
+      "origin": "new At-Home list",
+      "verified": null
+    },
+    "norinse": {
+      "id": "norinse",
+      "name": "No-rinse dog shampoo",
+      "brand": "Wahl",
+      "asin": "B00GZQYK4K",
+      "url": "https://www.amazon.com/dp/B00GZQYK4K/?tag=pawsitivepetg-20",
+      "why": "A simple way to freshen the coat between professional baths. Follow the label, keep it out of the eyes, and towel dry.",
+      "origin": "new At-Home list",
+      "verified": null
+    },
+    "earwipes": {
+      "id": "earwipes",
+      "name": "Pet ear wipes",
+      "brand": "Pet MD",
+      "asin": "B01IRO7WR4",
+      "url": "https://www.amazon.com/dp/B01IRO7WR4/?tag=pawsitivepetg-20",
+      "why": "Use only on the outer ear and the part you can see. Never push a wipe into the ear canal.",
+      "origin": "new At-Home list",
+      "verified": null
+    },
+    "pawbalm": {
+      "id": "pawbalm",
+      "name": "Paw balm",
+      "brand": "Musher's Secret",
+      "asin": "B0002IJQDC",
+      "url": "https://www.amazon.com/dp/B0002IJQDC/?tag=pawsitivepetg-20",
+      "why": "A thin layer of a paw balm made for dogs. Everyday paw care, not a treatment for a sore or cracked pad.",
+      "origin": "new At-Home list",
+      "verified": null
+    },
+    "grinder": {
+      "id": "grinder",
+      "name": "Variable-speed nail grinder for beginners",
+      "brand": "Dremel",
+      "asin": "B08YKFJ3FR",
+      "url": "https://www.amazon.com/dp/B08YKFJ3FR/?tag=pawsitivepetg-20",
+      "why": "Used slowly, on a low speed, a gentle way to tidy nails at home. If you are not sure how short to go, ask your groomer to show you.",
+      "origin": "new At-Home list",
+      "verified": {
+        "title": "Dremel 7350-PET Dog Nail Grinder, Pet Grooming Kit for Dogs & Cats",
+        "availability": ".availabilityMoreDetailsIcon { width: 12px; vertical-align: ",
+        "rating": "4.4",
+        "ratings": "1,127"
+      }
+    },
+    "toothpaste": {
+      "id": "toothpaste",
+      "name": "Dog toothpaste",
+      "brand": "Petrodex",
+      "asin": "B00025K0R6",
+      "url": "https://www.amazon.com/dp/B00025K0R6/?tag=pawsitivepetg-20",
+      "why": "Use a toothpaste made for dogs, not human toothpaste. Everyday brushing only — if the mouth looks sore, ask your veterinarian.",
+      "origin": "new At-Home list",
+      "verified": null
+    },
+    "towel": {
+      "id": "towel",
+      "name": "Absorbent microfiber drying towel",
+      "brand": "Dirty Dog Shammy",
+      "asin": "B01DO6HU9A",
+      "url": "https://www.amazon.com/dp/B01DO6HU9A/?tag=pawsitivepetg-20",
+      "why": "Pat and squeeze the coat after a bath or a rainy walk, instead of rubbing hard.",
+      "origin": "new At-Home list",
+      "verified": null
+    },
+    "bathmat": {
+      "id": "bathmat",
+      "name": "Non-slip bath mat",
+      "brand": "Gorilla Grip",
+      "asin": "B01F5K9YNS",
+      "url": "https://www.amazon.com/dp/B01F5K9YNS/?tag=pawsitivepetg-20",
+      "why": "Helps your pup feel steadier in the tub.",
+      "origin": "new At-Home list",
+      "verified": null
+    },
+    "slicker": {
+      "id": "slicker",
+      "name": "Soft slicker brush",
+      "brand": "Coastal Pet Safari",
+      "asin": "B000NGS15M",
+      "url": "https://www.amazon.com/dp/B000NGS15M/?tag=pawsitivepetg-20",
+      "why": "Fine, soft pins that work through the coat close to the skin. Keep a light hand.",
+      "origin": "new At-Home list",
+      "verified": {
+        "title": "Coastal Pet Safari Dog Soft Slicker Brush, 6.75\" x 4.375\"",
+        "availability": "",
+        "rating": "4.5",
+        "ratings": "965"
+      }
+    },
+    "pin": {
+      "id": "pin",
+      "name": "Pin brush with rounded pins",
+      "brand": "Coastal Pet Safari",
+      "asin": "B0002ARQYG",
+      "url": "https://www.amazon.com/dp/B0002ARQYG/?tag=pawsitivepetg-20",
+      "why": "Rounded pins glide through longer coats and finish the topcoat.",
+      "origin": "new At-Home list",
+      "verified": {
+        "title": "Coastal Pet Safari Wire Pin Brush with Plastic Handle, Large",
+        "availability": ".availabilityMoreDetailsIcon { width: 12px; vertical-align: ",
+        "rating": "4.8",
+        "ratings": "965"
+      }
+    },
+    "zoomgroom": {
+      "id": "zoomgroom",
+      "name": "Rubber curry or bristle brush",
+      "brand": "KONG ZoomGroom",
+      "asin": "B0002AR1A0",
+      "url": "https://www.amazon.com/dp/B0002AR1A0/?tag=pawsitivepetg-20",
+      "why": "Soft rubber that lifts loose hair and feels like a massage. Also useful in the tub.",
+      "origin": "new At-Home list",
+      "verified": {
+        "title": "KONG - ZoomGroom - Dog Brush for Grooming and Shampooing - Red Brush for Large Dogs",
+        "availability": ".availabilityMoreDetailsIcon { width: 12px; vertical-align: ",
+        "rating": "4.6",
+        "ratings": "965"
+      }
+    },
+    "detangler": {
+      "id": "detangler",
+      "name": "iGroom detangling spray, 8 oz",
+      "brand": "iGroom",
+      "asin": "B086R97ZF7",
+      "url": "https://www.amazon.com/dp/B086R97ZF7/?tag=pawsitivepetg-20",
+      "why": "A light mist of this at-home iGroom spray can help a small tangle while you brush. If you meet resistance, stop and call your groomer.",
+      "origin": "Jessica favorite brands, at-home sizes"
+    },
+    "shampoo_dry": {
+      "id": "shampoo_dry",
+      "name": "earthbath oatmeal-and-aloe dog shampoo, 16 oz",
+      "brand": "earthbath",
+      "asin": "B0002IEYIE",
+      "url": "https://www.amazon.com/dp/B0002IEYIE/?tag=pawsitivepetg-20",
+      "why": "A gentle, more affordable dog shampoo for a home bath. If the skin looks red, sore, or very itchy, ask your veterinarian.",
+      "origin": "Budget-friendly pick on At-Home page"
+    },
+    "shampoo_sens": {
+      "id": "shampoo_sens",
+      "name": "earthbath oatmeal-and-aloe dog shampoo, 16 oz",
+      "brand": "earthbath",
+      "asin": "B0002IEYIE",
+      "url": "https://www.amazon.com/dp/B0002IEYIE/?tag=pawsitivepetg-20",
+      "why": "A gentle oatmeal-and-aloe dog shampoo. If the skin looks red, sore, or very itchy, ask your veterinarian.",
+      "origin": "Budget-friendly pick on At-Home page"
+    },
+    "leavein": {
+      "id": "leavein",
+      "name": "iGroom Pro-Keratin leave-in conditioner, 16 oz",
+      "brand": "iGroom",
+      "asin": "B07XC4Y8QR",
+      "url": "https://www.amazon.com/dp/B07XC4Y8QR/?tag=pawsitivepetg-20",
+      "why": "A light leave-in can help the brush glide on curly, long, or freshly bathed coats. If you meet a tight mat, stop and call your groomer.",
+      "origin": "Jessica favorite brands, at-home sizes"
+    },
+    "igroom_shampoo": {
+      "id": "igroom_shampoo",
+      "name": "iGroom Deshedding & Detangling shampoo, 16 oz",
+      "brand": "iGroom",
+      "asin": "B08DHT3S5V",
+      "url": "https://www.amazon.com/dp/B08DHT3S5V/?tag=pawsitivepetg-20",
+      "why": "A 16 oz iGroom shampoo for a home bath on coats that tangle or shed. Follow the label, keep it out of the eyes, and rinse well.",
+      "origin": "Jessica favorite brands, at-home sizes"
+    },
+    "igroom_allinone": {
+      "id": "igroom_allinone",
+      "name": "iGroom All-in-One shampoo plus conditioner, 16 oz",
+      "brand": "iGroom",
+      "asin": "B07XG56TWF",
+      "url": "https://www.amazon.com/dp/B07XG56TWF/?tag=pawsitivepetg-20",
+      "why": "A simple 16 oz one-bottle bath. Follow the dilution on the label, keep it out of the eyes, and rinse well.",
+      "origin": "Jessica favorite brands, at-home sizes"
+    }
+  },
+  "rules": {
+    "_readme": "Rules map aligned with the At-Home Care page, including Jessica's favorite at-home sizes. Detangler is the iGroom 8 oz spray (replaces Ice on Ice in coat-group picks). Leave-in is iGroom Pro-Keratin for long, curly, silky, wire, and double coats. Bathing uses 16 oz iGroom or the earthbath budget shampoo that appears on the At-Home page. brushing[coat], bathing[skin], skinCoat = coat + skin items, paws = everyday paw/nail items. Size is collected but does not change the pick list.",
+    "brushing": {
+      "smooth": [
+        "zoomgroom"
+      ],
+      "double": [
+        "zoomgroom",
+        "slicker",
+        "pin"
+      ],
+      "curly": [
+        "slicker",
+        "pin"
+      ],
+      "silky": [
+        "pin",
+        "slicker"
+      ],
+      "wire": [
+        "slicker",
+        "zoomgroom"
+      ],
+      "hairless": []
+    },
+    "bathing": {
+      "normal": [
+        "igroom_allinone",
+        "norinse",
+        "towel",
+        "bathmat",
+        "lickmat"
+      ],
+      "dry": [
+        "shampoo_dry",
+        "norinse",
+        "towel",
+        "bathmat",
+        "lickmat"
+      ],
+      "sensitive": [
+        "shampoo_sens",
+        "towel",
+        "bathmat",
+        "lickmat"
+      ],
+      "oily": [
+        "igroom_allinone",
+        "norinse",
+        "towel",
+        "bathmat",
+        "lickmat"
+      ]
+    },
+    "skinCoatByCoat": {
+      "smooth": [],
+      "double": [
+        "detangler",
+        "leavein"
+      ],
+      "curly": [
+        "detangler",
+        "leavein"
+      ],
+      "silky": [
+        "detangler",
+        "leavein"
+      ],
+      "wire": [
+        "detangler",
+        "leavein"
+      ],
+      "hairless": []
+    },
+    "skinCoatBySkin": {
+      "normal": [
+        "earwipes",
+        "toothpaste"
+      ],
+      "dry": [
+        "earwipes",
+        "toothpaste"
+      ],
+      "sensitive": [
+        "earwipes",
+        "toothpaste"
+      ],
+      "oily": [
+        "earwipes",
+        "toothpaste"
+      ]
+    },
+    "paws": {
+      "all": [
+        "grinder"
+      ],
+      "bySkin": {
+        "normal": [
+          "pawbalm"
+        ],
+        "dry": [
+          "pawbalm"
+        ],
+        "sensitive": [
+          "pawbalm"
+        ],
+        "oily": [
+          "pawbalm"
+        ]
+      },
+      "bySize": {
+        "small": [],
+        "medium": [],
+        "large": [],
+        "": []
+      },
+      "optionalAll": []
+    },
+    "vetNoteSkins": [
+      "dry",
+      "sensitive",
+      "oily"
+    ]
+  }
+}

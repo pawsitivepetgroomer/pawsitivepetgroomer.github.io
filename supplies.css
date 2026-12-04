@@ -96,6 +96,14 @@
 
 .module-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:28px 0 0}
 
+
+.supply-wrap h3{margin:1.5em 0 .65em;font-size:1.25rem}
+
+.pick-label{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--terra-d);margin:0 .4em .15em 0;vertical-align:middle
+}
+.fav-intro{margin:0 0 1em}
 @media (max-width:800px){
   .supply-hub-cards{grid-template-columns:1fr}
 }

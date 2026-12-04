@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pup&rsquo;s Perfect Match | Supply Page</title>
+  <meta name="description" content="Tell me your dog's breed, coat, and skin and get at-home grooming picks that fit, with links. No sign-up needed.">
+  <meta name="theme-color" content="#2F4A3F">
+  <meta property="og:title" content="Pup&rsquo;s Perfect Match | Supply Page">
+  <meta property="og:description" content="At-home grooming picks matched to your dog's breed, coat, and skin. No sign-up needed.">
+  <meta property="og:image" content="/assets/img/doodle.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/supplies.css">
+  <link rel="stylesheet" href="/assets/pet-match.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="Jessica Jean Pawsitivepetgroomer, home">
+        <img src="/assets/logo.svg" alt="" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name">Jessica Jean</span>
+          <span class="brand-sub">Pawsitivepetgroomer</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/index.html#about">About</a></li>
+          <li><a href="/index.html#specialties">Specialties</a></li>
+          <li><a href="/index.html#services">Services</a></li>
+          <li><a href="/index.html#pricing">Pricing</a></li>
+          <li><a href="/index.html#fill-in">For Salons</a></li>
+          <li><a href="/index.html#faq">FAQ</a></li>
+          <li><a href="/reviews/">Reviews</a></li>
+          <li><a href="/supplies/">Supplies</a></li>
+          <li><a class="btn btn-sm btn-primary" href="/index.html#book">Join the Waitlist</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section supplies-page pet-match">
+      <div class="container">
+        <div class="section-head reveal in">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/supplies/">Supplies</a><span class="sep">/</span><span>Pup&rsquo;s Perfect Match</span></nav>
+          <p class="eyebrow">For pet owners</p>
+          <h1>Pup&rsquo;s <em>Perfect Match</em></h1>
+          <p class="pm-supply-label">Supply Page</p>
+          <p class="hero-sub">Suggestions from a Groomer</p>
+          <p>Tell me a little about your pup and I&rsquo;ll show at-home picks that fit their breed, coat, and skin. No sign-up, no email needed.</p>
+        </div>
+
+        <div class="pm-wrap">
+          <div class="disclosure">
+            <p><strong>As an Amazon Associate I earn from qualifying purchases.</strong> #ad &mdash; links below are paid links.</p>
+          </div>
+
+          <div class="pm-welcome" id="pm-welcome" hidden>
+            <p><strong id="pm-welcome-text">Welcome back!</strong> <span class="small">Your answers are saved on this device only.</span></p>
+            <button type="button" class="pm-link" id="pm-reset">Start over</button>
+          </div>
+
+          <form class="pm-form" id="pm-form" novalidate autocomplete="off">
+            <fieldset class="pm-step">
+              <legend><span class="pm-num">1</span> About your pup</legend>
+              <div class="pm-row">
+                <div class="field"><label for="pm-name">Pup&rsquo;s name <span class="opt">(optional)</span></label><input id="pm-name" name="petName" maxlength="40" placeholder="e.g. Bella"></div>
+                <div class="field"><label for="pm-breed">Breed</label>
+                  <input id="pm-breed" name="breed" list="pm-breeds" maxlength="60" placeholder="Start typing, e.g. Poodle" autocapitalize="words">
+                  <datalist id="pm-breeds"></datalist>
+                  <p class="field-note">Not on the list? Pick &ldquo;Mixed / Other&rdquo; and choose the coat that looks closest below.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="pm-step">
+              <legend><span class="pm-num">2</span> Coat type</legend>
+              <p class="pm-auto" id="pm-auto" hidden></p>
+              <div class="pm-cards" id="pm-coats" role="radiogroup" aria-label="Coat type"></div>
+            </fieldset>
+
+            <fieldset class="pm-step">
+              <legend><span class="pm-num">3</span> Skin</legend>
+              <div class="pm-cards pm-cards-4" id="pm-skins" role="radiogroup" aria-label="Skin type"></div>
+            </fieldset>
+
+            <fieldset class="pm-step">
+              <legend><span class="pm-num">4</span> Size <span class="opt">(optional)</span></legend>
+              <div class="pm-cards pm-cards-3" id="pm-sizes" role="radiogroup" aria-label="Size"></div>
+            </fieldset>
+          </form>
+
+          <div class="pm-empty" id="pm-empty">
+            <p>Choose a breed or a coat type and your picks will pop up right here. &#128062;</p>
+          </div>
+
+          <section class="pm-results" id="pm-results" hidden aria-live="polite">
+            <h2 id="pm-results-title">Picks for your pup</h2>
+            <div class="pm-tip" id="pm-tip"></div>
+            <div id="pm-groups"></div>
+            <p class="pm-vet" id="pm-vet" hidden></p>
+            <p class="small pm-foot">Prices change, so I don&rsquo;t list them. Tap a link to see today&rsquo;s price on Amazon.</p>
+          </section>
+
+          <section class="pm-email" id="pm-email" hidden>
+            <h2>Email me my pup&rsquo;s picks + grooming tips</h2>
+            <p>Want these picks in your inbox? Add your email and I&rsquo;ll send them over, along with a few grooming tips from me. Totally optional.</p>
+            <form id="pm-email-form" novalidate>
+              <div class="pm-row">
+                <div class="field"><label for="pm-em-name">Pup&rsquo;s name</label><input id="pm-em-name" name="petName" maxlength="40" required></div>
+                <div class="field"><label for="pm-em-email">Your email</label><input id="pm-em-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required></div>
+              </div>
+              <label class="pm-consent"><input type="checkbox" id="pm-consent" name="consent"><span>Yes, please email me my pup&rsquo;s picks and occasional grooming tips from Jessica Jean Pawsitive Pet Groomer. I can unsubscribe any time.</span></label>
+              <div class="bk-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+              <button class="btn btn-primary btn-lg" type="submit" id="pm-email-btn">Email me my pup&rsquo;s picks</button>
+              <p class="pm-fine">I only use your email for this. Every email will have an unsubscribe link, and you can also reply &ldquo;unsubscribe&rdquo; to any message.</p>
+              <p class="pm-status" id="pm-email-status" role="status" aria-live="polite"></p>
+            </form>
+            <div class="pm-upgrade" id="pm-upgrade">
+              <p><strong>Ready for the full profile?</strong> When you join the waitlist, I&rsquo;ll already have your pup&rsquo;s breed, coat, and size.</p>
+              <a class="btn btn-sm btn-primary" id="pm-upgrade-link" href="/index.html#book">Join the waitlist</a>
+            </div>
+          </section>
+
+          <p class="small pm-privacy">Your answers stay on this device until you choose to email them to me. Nothing else is collected. Questions? Call or text <a href="tel:+18015776782">(801) 577-6782</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-light" href="/"><img src="/assets/logo.svg" alt="" width="44" height="44"><span class="brand-text"><span class="brand-name">Jessica Jean</span><span class="brand-sub">Pawsitivepetgroomer</span></span></a>
+        <div class="orig-logos">
+          <figure class="orig-logo"><img src="/assets/img/original-logo-winged-paw.webp" width="400" height="313" loading="lazy" alt="Original Jessica-Jean Pawsitive Pet Groomer LLC winged paw logo"></figure>
+          <figure class="orig-logo orig-logo-sq"><img src="/assets/img/original-logo-butterfly.webp" width="320" height="320" loading="lazy" alt="Jessica Jean Pet Grooming butterfly and scissors logo"></figure>
+          <p class="orig-cap">Original logos</p>
+        </div>
+        <p class="footer-tag"><em>Making new best friends.</em> Going Above and Beyond Dog Grooming.<br>26 years of professional grooming in Utah.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/index.html#about">About</a></li>
+          <li><a href="/index.html#services">Services</a></li>
+          <li><a href="/index.html#pricing">Pricing &amp; Policies</a></li>
+          <li><a href="/salon-prices.html">In-Salon Prices</a></li>
+          <li><a href="/supplies/">Supplies</a></li>
+          <li><a href="/reviews/">Reviews</a></li>
+          <li><a href="/index.html#gallery">Gallery</a></li>
+          <li><a href="/index.html#fill-in">Fill-in for Salons</a></li>
+          <li><a href="/index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="tel:+18015776782">Call (801) 577-6782</a></li><li><a href="sms:+18015776782">Text (801) 577-6782</a></li><li><a href="mailto:pawsitivepetgroomer@gmail.com">pawsitivepetgroomer@gmail.com</a></li><li><a href="/reviews/#leave-a-review">Leave a review</a></li><li>Utah</li></ul>
+        <div class="social social-foot">
+            <a href="https://facebook.com/JessicaJeanLLC" target="_blank" rel="noopener" aria-label="Facebook: Jessica Jean LLC"><svg viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg></a>
+            <a href="https://instagram.com/jessicajeanllc" target="_blank" rel="noopener" aria-label="Instagram: @jessicajeanllc"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+          </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Jessica Jean LLC, dba Jessica Jean Pawsitivepetgroomer. Owner: Jessica Jean TerraNova. All rights reserved.</p>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Quick contact">
+    <a href="tel:+18015776782"><span aria-hidden="true">☎</span>Call</a>
+    <a href="sms:+18015776782"><span aria-hidden="true">✆</span>Text</a>
+    <a href="/index.html#book" class="mb-book"><span aria-hidden="true">✂</span>Waitlist</a>
+  </nav>
+
+  <script src="/assets/ppg-backend-config.js"></script>
+  <script src="/main.js" defer></script>
+  <script src="/assets/pet-match.js" defer></script>
+
+</body>
+</html>
