@@ -1,8 +1,8 @@
 /* Pup's Perfect Match (URL /pet-match/).
    Free and client-side: picks come from /assets/pet-match-data.json (rules map).
    The temporary profile lives in this browser only (localStorage).
-   The email button always falls back to a pre-filled email to Jessica until the
-   backend is updated to accept the 'starter-profile' type. */
+   A consented email is saved to the Starter Profiles sheet. No automatic email
+   is sent (a mailing address is not set yet). */
 (function () {
   'use strict';
   var KEY = 'ppg_pet_profile_v1';
@@ -13,9 +13,7 @@
     var c = window.PPG_CONFIG || {};
     var o = window.PPG_PETMATCH_CONFIG || {};
     var url = /^https:\/\/script\.google\.com\//.test(o.scriptUrl || c.scriptUrl || '') ? (o.scriptUrl || c.scriptUrl) : '';
-    // starterReady stays false until the new backend code is deployed.
-    // Backend is not updated yet: never POST; always use the mailto fallback.
-    return { scriptUrl: url, starterReady: false,
+    return { scriptUrl: url, starterReady: o.starterReady !== false,
              preview: /[?&]preview=1/.test(location.search),
              email: c.email || 'pawsitivepetgroomer@gmail.com', phone: c.phone || '(801) 577-6782' };
   }
@@ -163,7 +161,7 @@
     var f = ev.target, c = cfg();
     var name = f.elements.petName.value.trim(), email = f.elements.email.value.trim(), consent = f.elements.consent.checked;
     [f.elements.petName, f.elements.email, f.elements.consent].forEach(function (e) { e.classList.remove('invalid'); });
-    if (f.elements.website.value) { setStatus('Thanks! Check your inbox soon.', true); return; }
+    if (f.elements.website.value) { setStatus('Thanks! Your pup\u2019s picks are saved. Jessica may reach out with grooming tips.', true); return; }
     var bad = null;
     if (!name) bad = f.elements.petName;
     else if (!/^\S+@\S+\.\S+$/.test(email)) bad = f.elements.email;
@@ -185,7 +183,7 @@
     var btn = $('pm-email-btn'); btn.disabled = true;
     function done() {
       btn.disabled = false;
-      setStatus('Thank you! Your pup\u2019s picks are on their way. You can unsubscribe any time.', true);
+      setStatus('Thanks! Your pup\u2019s picks are saved. Jessica may reach out with grooming tips.', true);
       f.elements.email.value = ''; f.elements.consent.checked = false;
     }
     if (c.preview) { setTimeout(function () { setStatus('Preview only: nothing was sent. When this goes live, you\u2019ll see a thank-you here.', true); btn.disabled = false; }, 150); return; }
@@ -195,7 +193,7 @@
         .then(function (t) { var d = {}; try { d = JSON.parse(t); } catch (e) {} if (d.ok === false) throw new Error(d.error || 'error'); done(); })
         .catch(function () { btn.disabled = false; setStatus('Hmm, that didn\u2019t go through. Please try again, or text ' + c.phone + '.', false); });
     } else {
-      // Backend not updated yet: open a pre-filled email to Jessica instead.
+      // Fallback only if the booking script URL is missing.
       var body = ['Please add me to your email list.', '', 'Email: ' + email, 'Pup: ' + name, 'Breed: ' + payload.breed, 'Coat: ' + payload.coat, 'Skin: ' + payload.skin, 'Size: ' + payload.size, '', 'I agree: ' + payload.consentText].join('\n');
       location.href = 'mailto:' + c.email + '?subject=' + encodeURIComponent('Email me my pup\u2019s picks') + '&body=' + encodeURIComponent(body);
       btn.disabled = false; setStatus('Your email app should open with a note ready to send.', true);
