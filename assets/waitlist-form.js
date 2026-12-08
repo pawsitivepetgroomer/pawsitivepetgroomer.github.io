@@ -63,11 +63,16 @@
     return /drop-?in/i.test(service || '');
   }
 
+  // Only salon grooming is still a waitlist. In-home grooming, Drop-In Care and
+  // home lessons are now open for booking requests.
   function isWaitlistGroom(service) {
-    if (isDropIn(service)) return false;
     var s = String(service || '').toLowerCase();
-    if (/training|pet sitting|sitting|book for your salon|fill-?in/.test(s)) return false;
-    return /salon|in-home|in-house|house call|groom/.test(s);
+    if (/book for your salon|fill-?in/.test(s)) return false;
+    return /salon/.test(s);
+  }
+
+  function isOpenService(service) {
+    return /in-home|in-house|ask a groomer|learn to groom/.test(String(service || '').toLowerCase());
   }
 
   function mark(field, bad) {
@@ -89,17 +94,23 @@
       }
       if (hint) hint.textContent = 'Drop-In Care is for small dogs, 20 lb and under, and is now booking.';
     } else if (isWaitlistGroom(service)) {
-      if (submit) submit.textContent = 'Join the Waitlist';
+      if (submit) submit.textContent = 'Join the Salon Waitlist';
       if (status && !status.dataset.busy) {
-        status.textContent = 'In-salon and in-home grooming are currently booked. This form adds you to the waitlist. Prefer to talk? Call or text ' + PHONE + '.';
+        status.textContent = 'Salon grooming is currently booked. This form adds you to the waitlist. Prefer to talk? Call or text ' + PHONE + '.';
       }
-      if (hint) hint.textContent = 'In-home grooming is for small dogs, 20 lb and under. In-salon and in-home grooming are currently booked — this form adds you to the waitlist.';
+      if (hint) hint.textContent = 'Salon grooming is currently booked — this form adds you to the waitlist.';
+    } else if (isOpenService(service)) {
+      if (submit) submit.textContent = 'Request a Visit';
+      if (status && !status.dataset.busy) {
+        status.textContent = 'Now booking. I will get back to you to confirm your day and time. Prefer to talk? Call or text ' + PHONE + '.';
+      }
+      if (hint) hint.textContent = 'In-home grooming, Drop-In Care, and home lessons are for small dogs, 20 lb and under, and are now booking.';
     } else {
-      if (submit) submit.textContent = service ? 'Send Request' : 'Join the Waitlist';
+      if (submit) submit.textContent = 'Send Request';
       if (status && !status.dataset.busy) {
-        status.textContent = 'In-salon and in-home grooming are currently booked. Drop-In Care is now booking. Prefer to talk? Call or text ' + PHONE + '.';
+        status.textContent = 'Now booking: in-home grooming, Drop-In Care, and home lessons. Salon grooming is on the waitlist. Prefer to talk? Call or text ' + PHONE + '.';
       }
-      if (hint) hint.textContent = 'In-home grooming and Drop-In Care are for small dogs, 20 lb and under. In-salon and in-home grooming are currently booked — this form adds you to the waitlist for those services.';
+      if (hint) hint.textContent = 'In-home grooming, Drop-In Care, and home lessons are for small dogs, 20 lb and under, and are now booking. Salon grooming is on the waitlist.';
     }
   }
 
@@ -395,7 +406,7 @@
 
       var payload = {
         type: isDropIn(service) ? 'drop-in' : (isWaitlistGroom(service) ? 'waitlist' : 'lead'),
-        source: 'Website waitlist form',
+        source: isWaitlistGroom(service) ? 'Website waitlist form' : 'Website booking request form',
         name: name,
         phone: phone,
         email: email,
