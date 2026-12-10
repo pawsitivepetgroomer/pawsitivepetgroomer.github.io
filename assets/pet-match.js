@@ -67,7 +67,7 @@
     empty.hidden = true; results.hidden = false; emailBox.hidden = false;
     var coat = DATA.coats[state.coat], nm = state.petName ? state.petName : 'your pup';
     $('pm-results-title').textContent = (state.petName ? state.petName + '\u2019s' : 'Your pup\u2019s') + ' at-home picks';
-    $('pm-tip').innerHTML = '<strong>A tip for ' + esc(coat.label.toLowerCase()) + ' coats</strong>' + esc(coat.tip) + '<small>\u2014 Jessica, 26+ years grooming</small>';
+    $('pm-tip').innerHTML = '<strong>A tip for ' + esc(coat.label.toLowerCase()) + ' coats</strong>' + esc(coat.tip) + '<small>\u2014 Jessica, 26 years grooming</small>';
     var groups = recommend(state.coat, state.skin, state.size);
     $('pm-groups').innerHTML = groups.map(function (g) {
       return '<div class="pm-group"><h3>' + esc(g.name) + '</h3><ul class="pm-items">' + g.ids.map(function (id) {

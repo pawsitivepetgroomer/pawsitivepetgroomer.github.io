@@ -534,7 +534,7 @@
     },
     "norinse": {
       "id": "norinse",
-      "name": "No-rinse dog shampoo",
+      "name": "Wahl waterless no-rinse dog shampoo, 7.1 oz",
       "brand": "Wahl",
       "asin": "B00GZQYK4K",
       "url": "https://www.amazon.com/dp/B00GZQYK4K/?tag=pawsitivepetg-20",
@@ -663,7 +663,7 @@
     },
     "shampoo_dry": {
       "id": "shampoo_dry",
-      "name": "earthbath oatmeal-and-aloe dog shampoo, 16 oz",
+      "name": "earthbath Oatmeal & Aloe Shampoo, 16 oz",
       "brand": "earthbath",
       "asin": "B0002IEYIE",
       "url": "https://www.amazon.com/dp/B0002IEYIE/?tag=pawsitivepetg-20",
@@ -672,12 +672,21 @@
     },
     "shampoo_sens": {
       "id": "shampoo_sens",
-      "name": "earthbath oatmeal-and-aloe dog shampoo, 16 oz",
+      "name": "earthbath Oatmeal & Aloe Shampoo, 16 oz",
       "brand": "earthbath",
       "asin": "B0002IEYIE",
       "url": "https://www.amazon.com/dp/B0002IEYIE/?tag=pawsitivepetg-20",
       "why": "A gentle oatmeal-and-aloe dog shampoo. If the skin looks red, sore, or very itchy, ask your veterinarian.",
       "origin": "Budget-friendly pick on At-Home page"
+    },
+    "jpp_oatmeal": {
+      "id": "jpp_oatmeal",
+      "name": "John Paul Pet Oatmeal Shampoo, 16 oz",
+      "brand": "John Paul Pet (Paul Mitchell)",
+      "asin": "B0006UZKKO",
+      "url": "https://www.amazon.com/dp/B0006UZKKO/?tag=pawsitivepetg-20",
+      "why": "A gentle oatmeal, aloe, and chamomile shampoo from the Paul Mitchell pet line. If the skin looks red, sore, or very itchy, ask your veterinarian.",
+      "origin": "At-Home page, John Paul Pet section"
     },
     "leavein": {
       "id": "leavein",
@@ -708,7 +717,7 @@
     }
   },
   "rules": {
-    "_readme": "Rules map aligned with the At-Home Care page, including Jessica's favorite at-home sizes. Detangler is the iGroom 8 oz spray (replaces Ice on Ice in coat-group picks). Leave-in is iGroom Pro-Keratin for long, curly, silky, wire, and double coats. Bathing uses 16 oz iGroom or the earthbath budget shampoo that appears on the At-Home page. brushing[coat], bathing[skin], skinCoat = coat + skin items, paws = everyday paw/nail items. Size is collected but does not change the pick list.",
+    "_readme": "Rules map aligned with the At-Home Care page, including Jessica's favorite at-home sizes. Detangler is the iGroom 8 oz spray. Leave-in is iGroom Pro-Keratin for long, curly, silky, wire, and double coats. Bathing uses 16 oz iGroom, John Paul Pet (by Paul Mitchell) 16 oz, or the earthbath budget shampoo that appears on the At-Home page. Pet-owner picks use home sizes (about 7-20 oz); gallons live on Groomer Pro Tools. brushing[coat], bathing[skin], skinCoat = coat + skin items, paws = everyday paw/nail items. Size is collected but does not change the pick list.",
     "brushing": {
       "smooth": [
         "zoomgroom"
@@ -742,6 +751,7 @@
       ],
       "dry": [
         "shampoo_dry",
+        "jpp_oatmeal",
         "norinse",
         "towel",
         "bathmat",
@@ -749,6 +759,7 @@
       ],
       "sensitive": [
         "shampoo_sens",
+        "jpp_oatmeal",
         "towel",
         "bathmat",
         "lickmat"
