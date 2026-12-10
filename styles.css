@@ -1052,3 +1052,10 @@ main{overflow-x:clip}
 
 /* Center the "Now booking" pill on the Learn to Groom page header */
 .learn-page .section-head .open-tag{display:block;width:max-content;margin:8px auto 4px !important}
+
+/* ---- Keep the desktop menu clear of the logo with the new Shop item (tablet/laptop widths) ---- */
+.brand{flex:none}
+@media (min-width:861px) and (max-width:1240px){
+  .site-nav ul{gap:.8rem}
+  .site-nav a:not(.btn){font-size:.86rem}
+}
