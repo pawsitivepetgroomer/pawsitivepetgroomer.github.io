@@ -1225,3 +1225,17 @@ main{overflow-x:clip}
 @media (max-width:480px){.tf-row{flex-direction:column}.tf-row input{width:100%;max-width:240px}.tf-row .btn{width:100%;max-width:280px}}
 .about-family{background:#fff}
 .about-family h2{margin-top:0}
+
+/* ---- Salon grooming estimated starting ranges + waiting-list note (Dec 10, 2026) ---- */
+.salon-range-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 18px}
+.salon-range{background:#fff;border:1px solid rgba(47,74,63,.1);border-radius:22px;padding:22px 16px 18px;text-align:center;box-shadow:var(--shadow-s)}
+.salon-range h3{margin:0 0 2px;color:var(--forest);font-size:1.15rem}
+.salon-range .sr-lb{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.salon-range .sr-price{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,3vw,2rem);color:var(--terra-d);line-height:1.1}
+.salon-range .sr-est{margin:4px 0 0;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.waitlist-note{max-width:760px;margin:26px auto 36px;background:var(--sage-soft);border-radius:22px;padding:20px 24px;text-align:center}
+.waitlist-note p{margin:0 0 12px;color:var(--forest);font-size:1.05rem}
+.pb-size-label{margin:.2em 0 0;font-weight:700;color:#E8EFE9;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem}
+.pb-price .pb-est{display:inline;font-family:var(--sans);font-size:.45em;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#C9D7C8;margin-left:.2em;vertical-align:middle}
+.pb-note.pb-wait{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px}
+@media (max-width:860px){.salon-range-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
