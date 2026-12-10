@@ -1049,3 +1049,6 @@ main{overflow-x:clip}
 .learn-page .learn-extras .box.sage h3{margin-bottom:.3em}
 .learn-page .learn-extras .box.sage p{margin:0;color:var(--ink)}
 @media (max-width:860px){.learn-pkg-two,.learn-extras{grid-template-columns:1fr}}
+
+/* Center the "Now booking" pill on the Learn to Groom page header */
+.learn-page .section-head .open-tag{display:block;width:max-content;margin:8px auto 4px !important}
