@@ -926,3 +926,6 @@ main{overflow-x:clip}
   .meet-pups-photo{max-width:320px}
   .review-form-grid{grid-template-columns:1fr;gap:28px}
 }
+
+/* ===== Google review button (hidden until a link is set) ===== */
+[data-google-review][hidden]{display:none!important}
