@@ -3,7 +3,7 @@
      Large $140-165, Extra Large $160-200+). One range per size; no coat or matting add-on is stacked on top.
    - In-home prices: home page "Pricing & policies" ($110 / $90 / $40, small dogs 20 lb and under)
    - Coat surcharge $10-40: home page "Common breed surcharges"
-   - Matting or behavior fee $15-$100: salon-prices.html
+   - Matting: extra surcharge $10-$50 depending on the matting (Jessica, Dec 10, 2026); not added automatically
    null as a high price means the sheet says "$X+" (no top price). */
 (function () {
   var SALON_SIZES = [
@@ -26,7 +26,7 @@
     { id: 'fluffy', name: 'Longer or fluffy coat', hint: 'Not thick or curly', surcharge: false },
     { id: 'thick',  name: 'Thick, curly, or double coat', hint: 'Doodles, Schnauzers, Cocker mixes, Pomeranians, German Shepherds, Huskies', surcharge: true }
   ];
-  var SURCHARGE = [10, 40], MATTING = [15, 100];
+  var SURCHARGE = [10, 40];
 
   var state = { where: 'home', size: 'h', coat: 'fluffy', service: 'hfull', mats: false };
   var $ = function (id) { return document.getElementById(id); };
