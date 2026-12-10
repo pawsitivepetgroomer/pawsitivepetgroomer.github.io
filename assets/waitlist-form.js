@@ -67,7 +67,7 @@
   // are open for booking requests.
   function isWaitlistGroom(service) {
     var s = String(service || '').toLowerCase();
-    if (/fill-?in/.test(s)) return false;
+    if (/fill-?in|book for your salon/.test(s)) return false;
     return /salon/.test(s);
   }
 
@@ -87,7 +87,13 @@
     var status = form.querySelector('#form-status');
     var hint = form.querySelector('#size-hint');
     var eyebrow = document.getElementById('book-eyebrow');
-    if (isWaitlistGroom(service)) {
+    if (isDropIn(service)) {
+      if (submit) submit.textContent = 'Request Drop-In Care';
+      if (status && !status.dataset.busy) {
+        status.textContent = 'Drop-In Care is now booking. I will get back to you to set up a visit. Prefer to talk? Call or text ' + PHONE + '.';
+      }
+      if (hint) hint.textContent = 'Drop-In Care is for small dogs, 20 lb and under, and is now booking.';
+    } else if (isWaitlistGroom(service)) {
       if (submit) submit.textContent = 'Join the Waiting List';
       if (status && !status.dataset.busy) {
         status.textContent = 'Salon grooming is coming soon. This form adds you to the waiting list. Prefer to talk? Call or text ' + PHONE + '.';
@@ -98,13 +104,13 @@
       if (status && !status.dataset.busy) {
         status.textContent = 'Now booking. I will get back to you to confirm your day and time. Prefer to talk? Call or text ' + PHONE + '.';
       }
-      if (hint) hint.textContent = 'In-home grooming is for small dogs, 20 lb and under. In-home grooming and home lessons are now booking.';
+      if (hint) hint.textContent = 'In-home grooming, Drop-In Care, and home lessons are for small dogs, 20 lb and under, and are now booking.';
     } else {
       if (submit) submit.textContent = 'Send Request';
       if (status && !status.dataset.busy) {
-        status.textContent = 'Now booking: in-home grooming and home lessons. Salon grooming is coming soon. Prefer to talk? Call or text ' + PHONE + '.';
+        status.textContent = 'Now booking: in-home grooming, Drop-In Care, and home lessons. Salon grooming is coming soon. Prefer to talk? Call or text ' + PHONE + '.';
       }
-      if (hint) hint.textContent = 'In-home grooming and home lessons are now booking. Salon grooming is coming soon.';
+      if (hint) hint.textContent = 'In-home grooming, Drop-In Care, and home lessons are now booking. Salon grooming is coming soon.';
     }
   }
 
@@ -430,7 +436,9 @@
         if (submit) submit.disabled = true;
         postScript(cfg.scriptUrl, payload).then(function (data) {
           var ref = data && data.ref ? ' Your reference is ' + data.ref + '.' : '';
-          if (isWaitlistGroom(service)) {
+          if (isDropIn(service)) {
+            status.textContent = 'Thanks! I got your Drop-In Care request and will be in touch to set up a visit.' + ref + ' You can also call or text ' + PHONE + '.';
+          } else if (isWaitlistGroom(service)) {
             status.textContent = 'Thanks! You’re on the waitlist.' + ref + ' I’ll be in touch when a spot opens. You can also call or text ' + PHONE + '.';
           } else {
             status.textContent = 'Thanks! I got your request and will get back to you soon.' + ref + ' You can also call or text ' + PHONE + '.';
@@ -452,7 +460,7 @@
         return;
       }
 
-      var subject = (isWaitlistGroom(service) ? 'Waitlist request: ' : 'Request: ') +
+      var subject = (isDropIn(service) ? 'Drop-In Care request: ' : (isWaitlistGroom(service) ? 'Waitlist request: ' : 'Request: ')) +
         petName + ' (' + service + ')';
       var photosOmitted = photosEnabled && compressedPhotos.length > 0;
       window.location.href = 'mailto:' + encodeURIComponent(cfg.email) +

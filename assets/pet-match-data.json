@@ -717,7 +717,7 @@
     }
   },
   "rules": {
-    "_readme": "Rules map aligned with the At-Home Care page, including Jessica's favorite at-home sizes. Detangler is the iGroom 8 oz spray. Leave-in is iGroom Pro-Keratin for long, curly, silky, wire, and double coats. Bathing uses 16 oz iGroom, John Paul Pet (by Paul Mitchell) 16 oz, or the earthbath budget shampoo that appears on the At-Home page. Pet-owner picks use home sizes (about 7-20 oz); gallons live on Groomer Pro Tools. brushing[coat], bathing[skin], skinCoat = coat + skin items, paws = everyday paw/nail items. Size is collected but does not change the pick list.",
+    "_readme": "Rules map aligned with the At-Home Care page, including Jessica's favorite at-home sizes. Detangler is the iGroom 8 oz spray. Leave-in is iGroom Pro-Keratin for long, curly, silky, wire, and double coats. Bathing uses 16 oz iGroom, John Paul Pet (by Paul Mitchell) 16 oz, or the earthbath budget shampoo that appears on the At-Home page. Pet-owner picks use home sizes (about 7-20 oz); gallons live on Tools List. brushing[coat], bathing[skin], skinCoat = coat + skin items, paws = everyday paw/nail items. Size is collected but does not change the pick list.",
     "brushing": {
       "smooth": [
         "zoomgroom"
