@@ -929,3 +929,9 @@ main{overflow-x:clip}
 
 /* ===== Google review button (hidden until a link is set) ===== */
 [data-google-review][hidden]{display:none!important}
+
+/* ===== Home "Kind words" ===== */
+.kind-words[hidden]{display:none!important}
+.kind-words .reviews-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.kind-words-more{text-align:center;margin:28px 0 0}
+@media(max-width:700px){.kind-words .reviews-grid{grid-template-columns:1fr}}
