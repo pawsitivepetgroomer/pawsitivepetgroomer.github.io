@@ -233,7 +233,7 @@
           <article class="service-card opt-card service-card-feature reveal">
             <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18V9l7-5 7 5v9M9 18v-5h6v5"/></svg></div>
             <h3>Book For Your Salon</h3>
-            <p>Fill-in availability for local shops and other groomers: maternity leave, vacation time, or a personal day off.</p>
+            <p>Fill-in, seasonal, and temp groomer for local shops and other groomers: vacation, maternity leave, surgery, or the holiday rush. Keep your books full, and your clients stay yours.</p>
             <a class="btn btn-light btn-sm" href="#fill-in">Contact</a>
           </article>
           <article class="service-card opt-card reveal">
@@ -401,29 +401,69 @@
       </div>
     </section>
 
-    <!-- FILL-IN -->
+    <!-- FILL-IN / BOOK FOR YOUR SALON: TEMP GROOMER -->
     <section class="section fillin" id="fill-in">
       <div class="container fillin-grid">
-        <div class="reveal">
-          <p class="eyebrow">Groomer + Salon Fill-In</p>
-          <h2>Fill-in Groomer for Independent Salons</h2>
-          <p class="lead-dark">Need a vacation? Planning a leave of absence? I offer <strong>independent contract fill-in grooming</strong> for small, personally owned grooming salons, so your book stays covered and your clients stay happy while you're away.</p>
-          <ul class="check-list">
-            <li>26 years of professional grooming, including salon ownership and lead groomer roles</li>
-            <li>I currently train groomers, so I fit into your routine and standards quickly</li>
-            <li>Positive, low-stress handling your regulars will notice</li>
-            <li>Comfortable with geriatric, disabled, body-trauma, anxious, and aggressive dogs</li>
-            <li>Short-term coverage: maternity leave, vacation time, a personal day off, or an overbooked stretch</li>
+        <div class="reveal fillin-copy">
+          <p class="eyebrow">Book For Your Salon &middot; Fill-in, Seasonal &amp; Temp Groomer</p>
+          <h2>Need a break? I&rsquo;ve got your <em>books</em> covered.</h2>
+          <ul class="temp-questions" aria-label="Questions for salon owners">
+            <li>Looking to take a vacation?</li>
+            <li>Going out for maternity leave?</li>
+            <li>Do you have surgery?</li>
+            <li class="temp-q-worry">But you&rsquo;re scared that you&rsquo;ll lose clients?</li>
           </ul>
-          <p class="fillin-note">Overbooked (a great problem to have)? Need an extra set of expert hands around for a few days? We're happy to help! We're here for you and will ensure that your clients get the highest quality care while you take a well-deserved break.</p>
+          <p class="lead-dark">You can hire me as a <strong>temp groomer</strong> for temporary work, so your books stay full and available while you&rsquo;re away. I&rsquo;m also available for <strong>holiday and seasonal rush coverage</strong>.</p>
+
+          <div class="temp-photos">
+            <div class="temp-me">
+              <div class="temp-portrait"><img src="assets/img/jessica-portrait.webp" width="480" height="480" loading="lazy" alt="Jessica Jean, fill-in and temp groomer with Pawsitive Pet Groomer"></div>
+              <p class="temp-me-text">Hi, I&rsquo;m<br><em>Jessica</em></p>
+            </div>
+            <figure class="temp-dog temp-dog-a"><img src="assets/img/happy-doodle-tongue.webp" width="1600" height="1205" loading="lazy" alt="A happy white doodle with its tongue out, freshly groomed"></figure>
+            <figure class="temp-dog temp-dog-b"><img src="assets/img/cream-pup-tongue.webp" width="900" height="1600" loading="lazy" alt="A cream-colored pup with a fresh groom and its tongue out"></figure>
+          </div>
+          <p class="temp-bio">I have 26 years of grooming experience, I&rsquo;ve owned and run my own salon, and I&rsquo;ve worked as a lead groomer and trainer. My specialty is calm, gentle care for senior, anxious, and special-needs dogs, so your regulars are in caring hands.</p>
+
+          <h3 class="temp-how-title">How it works</h3>
+          <ul class="check-list">
+            <li><strong>Temporary only:</strong> a day, a week, or longer</li>
+            <li>I work under <strong>your salon&rsquo;s name, your booking, and your prices</strong></li>
+            <li>I bring my own tools</li>
+            <li><strong>Your clients stay yours</strong></li>
+            <li>Holiday and seasonal rush coverage available</li>
+          </ul>
+          <p class="fillin-note">Send me your dates and I&rsquo;ll tell you about rates.</p>
         </div>
-        <aside class="fillin-card reveal" aria-label="Contact Jessica about fill-in grooming">
-          <h3>Cover your book with confidence</h3>
-          <p>Tell me your dates, your salon's location, and roughly how many dogs a day you book.</p>
-          <a class="btn btn-primary btn-lg btn-block" href="tel:+18015776782">Call (801) 577-6782</a>
-          <a class="btn btn-light btn-lg btn-block" href="sms:+18015776782">Text Jessica</a>
-          <a class="btn btn-light btn-lg btn-block" href="mailto:pawsitivepetgroomer@gmail.com?subject=Fill-in%20grooming%20inquiry">Email Jessica</a>
-          <p class="small">pawsitivepetgroomer@gmail.com</p>
+
+        <aside class="fillin-card salon-request reveal" aria-label="Request Jessica as a temp groomer for your salon">
+          <h3>Request a temp groomer</h3>
+          <p>Tell me your dates, your salon name, and your city, and I&rsquo;ll get back to you.</p>
+          <form class="salon-form" id="salon-form" action="mailto:pawsitivepetgroomer@gmail.com" method="post" enctype="text/plain" novalidate>
+            <div class="field"><label for="sf-dates">Dates needed</label><input id="sf-dates" name="dates" placeholder="e.g. March 3&ndash;7, or holiday week" required></div>
+            <div class="field"><label for="sf-salon">Salon name</label><input id="sf-salon" name="salon" autocomplete="organization" required></div>
+            <div class="row">
+              <div class="field"><label for="sf-city">City</label><input id="sf-city" name="city" autocomplete="address-level2" placeholder="e.g. South Jordan" required></div>
+              <div class="field"><label for="sf-name">Your name</label><input id="sf-name" name="name" autocomplete="name" required></div>
+            </div>
+            <div class="row">
+              <div class="field"><label for="sf-phone">Phone</label><input id="sf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(801) 555-0123" required></div>
+              <div class="field"><label for="sf-email">Email <span class="opt">(optional)</span></label><input id="sf-email" name="email" type="email" autocomplete="email"></div>
+            </div>
+            <div class="field"><label for="sf-notes">Anything else? <span class="opt">(optional)</span></label><textarea id="sf-notes" name="notes" rows="2" placeholder="About how many dogs a day, or anything I should know"></textarea></div>
+            <div class="bk-hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit" id="salon-submit">Send My Request</button>
+            <p class="salon-status" id="salon-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="salon-direct">
+            <p class="small">Prefer to call, text, or email?</p>
+            <div class="salon-direct-btns">
+              <a class="btn btn-light btn-sm" href="tel:+18015776782">Call (801) 577-6782</a>
+              <a class="btn btn-light btn-sm" href="sms:+18015776782">Text</a>
+              <a class="btn btn-light btn-sm" href="mailto:pawsitivepetgroomer@gmail.com?subject=Temp%20groomer%20request">Email</a>
+            </div>
+            <p class="small">pawsitivepetgroomer@gmail.com</p>
+          </div>
         </aside>
       </div>
     </section>
@@ -639,6 +679,7 @@
   <script src="assets/ppg-backend-config.js"></script>
   <script src="assets/waitlist-form.js" defer></script>
   <script src="main.js" defer></script>
+  <script src="assets/salon-temp-form.js" defer></script>
   <script src="assets/home-reviews.js" defer></script>
   <script src="assets/google-review.js" defer></script>
 </body>

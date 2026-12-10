@@ -935,3 +935,46 @@ main{overflow-x:clip}
 .kind-words .reviews-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .kind-words-more{text-align:center;margin:28px 0 0}
 @media(max-width:700px){.kind-words .reviews-grid{grid-template-columns:1fr}}
+
+/* ===== Book For Your Salon: temp / fill-in / seasonal groomer (salon-temp-section) ===== */
+.fillin-grid{align-items:start}
+.fillin h2 em{font-style:italic;color:var(--terra);font-weight:500}
+.temp-questions{list-style:none;padding:0;margin:0 0 1.1em;display:grid;gap:8px}
+.temp-questions li{font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.25;color:var(--forest);background:rgba(255,255,255,.72);border:1px solid rgba(47,74,63,.08);border-left:5px solid var(--terra);border-radius:14px;padding:.5em .9em;box-shadow:var(--shadow-s)}
+.temp-questions li.temp-q-worry{border-left-color:var(--pink-d);font-style:italic}
+.temp-photos{display:grid;grid-template-columns:1.05fr 1.25fr .8fr;gap:14px;align-items:stretch;margin:26px 0 18px}
+.temp-me{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(255,255,255,.6);border:1px solid rgba(47,74,63,.08);border-radius:22px;padding:18px 12px;text-align:center}
+.temp-portrait{width:clamp(120px,13vw,160px);aspect-ratio:1;border-radius:50%;padding:6px;background:#fff;box-shadow:0 12px 30px -14px rgba(31,42,38,.55)}
+.temp-portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 0}
+.temp-me-text{font-family:var(--serif);font-weight:700;font-size:clamp(1.35rem,2vw,1.7rem);line-height:1.05;color:var(--forest);margin:0}
+.temp-me-text em{color:var(--terra);font-style:italic}
+.temp-dog{margin:0;border-radius:22px;overflow:hidden;border:6px solid #fff;box-shadow:var(--shadow-s);background:#fff;min-height:240px}
+.temp-dog img{width:100%;height:100%;object-fit:cover}
+.temp-dog-a img{object-position:50% 35%}
+.temp-dog-b img{object-position:50% 30%}
+.temp-bio{color:var(--ink)}
+.temp-how-title{font-size:1.5rem;margin:1.1em 0 .2em}
+.salon-request{position:sticky;top:96px;gap:10px}
+.salon-request h3{margin-bottom:2px}
+.salon-form{background:#fff;color:var(--ink);border-radius:20px;padding:18px 18px 16px;margin-top:6px}
+.salon-form .field{margin-bottom:12px}
+.salon-form .row{gap:12px}
+.salon-form .opt{font-weight:500;color:var(--muted);font-size:.85em}
+.salon-form .invalid{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,.15)}
+.salon-form .btn{margin-top:4px}
+.salon-status{margin:10px 0 0;font-size:.92rem;text-align:center;color:var(--forest);font-weight:600}
+.salon-status:empty{display:none}
+.salon-direct{display:grid;gap:8px;margin-top:8px;padding-top:12px;border-top:1px solid rgba(220,230,214,.25)}
+.salon-direct-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+@media (max-width:860px){
+  .salon-request{position:static}
+  .temp-photos{grid-template-columns:1fr 1fr;grid-template-areas:"me me" "a b"}
+  .temp-me{grid-area:me;flex-direction:row;gap:18px;text-align:left;padding:14px 18px}
+  .temp-dog-a{grid-area:a}
+  .temp-dog-b{grid-area:b}
+  .temp-dog{min-height:0;aspect-ratio:4/5}
+}
+@media (max-width:480px){
+  .salon-form .row{grid-template-columns:1fr;gap:0}
+  .temp-portrait{width:112px}
+}
