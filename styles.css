@@ -1239,3 +1239,11 @@ main{overflow-x:clip}
 .pb-price .pb-est{display:inline;font-family:var(--sans);font-size:.45em;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#C9D7C8;margin-left:.2em;vertical-align:middle}
 .pb-note.pb-wait{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px}
 @media (max-width:860px){.salon-range-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- Highlight chips (clean, airy; replaces resume-style timelines), Dec 10, 2026 ---- */
+.hl-chips{list-style:none;padding:0;margin:22px 0 6px;display:flex;flex-wrap:wrap;gap:10px}
+.hl-chips li{background:#fff;border:1px solid rgba(47,74,63,.14);border-radius:999px;padding:.55em 1.1em;color:var(--forest);font-weight:600;font-size:.98rem;box-shadow:var(--shadow-s)}
+.about-journey .hl-chips{justify-content:center}
+.about-journey .narrow{text-align:center}
+.education .edu-grid{display:block}
+.education .teach-card{max-width:760px;margin:0 auto}
