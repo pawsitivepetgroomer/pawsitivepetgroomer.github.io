@@ -114,7 +114,21 @@
             <p>Lesson clients can text or call me with questions during work hours, <span class="js-hours">Tuesday&ndash;Friday, 10 AM&ndash;4 PM</span>.</p>
           </div>
         </div>
-        <p class="learn-fine reveal">Travel is free within 10 miles. Farther areas have a travel fee. These in-home lessons are for <strong>small dogs, 20 lb and under</strong>.</p>
+        <div class="learn-fine learn-details reveal" id="lesson-details">
+          <p>Lessons are for dogs 35 lb and under, up to 2 hours. Free travel within 20 miles of South Jordan.</p>
+          <p>A deposit holds your spot ($50 single, $125 for 3 lessons, $40 follow-up) and counts toward your lesson. Reschedule with 48 hours&rsquo; notice.</p>
+        </div>
+
+        <div class="travel-est reveal" id="travel-fee" data-travel-estimator>
+          <h2>Travel fee estimator</h2>
+          <p>Type your zip code to see an estimate of the travel fee for your home lesson. Travel is <strong>free within 20 miles</strong> of South Jordan. Past 20 miles, it&rsquo;s <strong>$0.70 per mile</strong> beyond 20 (one way).</p>
+          <div class="tf-row">
+            <label for="tf-zip">Your zip code</label>
+            <input id="tf-zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" placeholder="e.g. 84095">
+            <button type="button" class="btn btn-primary tf-btn">Check travel fee</button>
+          </div>
+          <div class="tf-result" role="status" aria-live="polite"></div>
+        </div>
 
         <div class="learn-cols">
           <div class="learn-block reveal">
@@ -217,6 +231,7 @@
   </nav>
 
   <script src="/assets/booking-hours.js" defer></script>
+  <script src="/assets/travel-estimator.js" defer></script>
   <script src="/main.js" defer></script>
 </body>
 </html>
