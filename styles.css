@@ -1247,3 +1247,8 @@ main{overflow-x:clip}
 .about-journey .narrow{text-align:center}
 .education .edu-grid{display:block}
 .education .teach-card{max-width:760px;margin:0 auto}
+
+/* ---- Short salon fill-in section (Dec 10, 2026, 4:14 PM) ---- */
+.fillin-short .container{text-align:center}
+.fillin-short p{max-width:620px;margin-left:auto;margin-right:auto}
+.fillin-short-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}

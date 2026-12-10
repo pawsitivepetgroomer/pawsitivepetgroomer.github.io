@@ -67,6 +67,7 @@
   // are open for booking requests.
   function isWaitlistGroom(service) {
     var s = String(service || '').toLowerCase();
+    if (/fill-?in/.test(s)) return false;
     return /salon/.test(s);
   }
 
