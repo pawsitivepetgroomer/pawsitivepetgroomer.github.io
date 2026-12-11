@@ -74,7 +74,7 @@
         var p = DATA.products[id]; if (!p) return '';
         var optional = /optional/i.test(p.name);
         return '<li class="pm-item"><div class="pm-item-text"><span class="pm-item-name">' + esc(p.name) + '</span><span class="pm-item-brand">' + esc(p.brand) + '</span><span class="pm-item-why">' + esc(p.why) + '</span></div>' +
-          '<a class="btn btn-primary" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener">See it on Amazon<span class="sr-only"> (paid link)</span></a></li>';
+          '<a class="btn btn-primary" href="' + esc(p.url) + '" target="_blank" rel="sponsored nofollow noopener">See it on Amazon</a></li>';
       }).join('') + '</ul></div>';
     }).join('');
     var vet = $('pm-vet');
