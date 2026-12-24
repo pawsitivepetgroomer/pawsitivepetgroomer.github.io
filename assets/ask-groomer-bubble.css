@@ -1,0 +1,107 @@
+/* Ask a Groomer floating consultation bubble (draft).
+   Uses the site's palette variables from styles.css. */
+.agb-launch,.agb-panel,.agb-backdrop{font-family:var(--sans,"DM Sans",system-ui,sans-serif);box-sizing:border-box}
+.agb-launch *,.agb-panel *{box-sizing:border-box}
+
+.agb-launch{position:fixed;right:20px;bottom:20px;z-index:70;display:inline-flex;align-items:center;gap:9px;
+  padding:12px 20px 12px 15px;border:0;border-radius:999px;cursor:pointer;
+  background:var(--forest,#2F4A3F);color:#fff;font-weight:700;font-size:1rem;line-height:1;
+  box-shadow:0 12px 28px -10px rgba(31,42,38,.55),0 0 0 3px rgba(255,255,255,.85);
+  transition:transform .2s,background .2s,opacity .2s}
+.agb-launch:hover{background:var(--forest-2,#24392F);transform:translateY(-2px)}
+.agb-launch:focus-visible{outline:3px solid var(--terra,#C8734F);outline-offset:3px}
+.agb-launch svg{width:22px;height:22px;flex:none}
+.agb-launch .agb-spark{fill:var(--sand,#E9C9A8)}
+.agb-launch[aria-expanded="true"]{opacity:0;pointer-events:none;transform:translateY(8px)}
+
+.agb-backdrop{position:fixed;inset:0;z-index:71;background:rgba(31,42,38,.28);opacity:0;transition:opacity .2s}
+.agb-backdrop.is-open{opacity:1}
+
+.agb-panel{position:fixed;right:20px;bottom:12px;z-index:72;width:min(380px,calc(100vw - 32px));
+  max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;
+  background:#fff;border-radius:var(--radius,22px);overflow:hidden;
+  box-shadow:0 24px 60px -18px rgba(31,42,38,.5),0 0 0 1px rgba(47,74,63,.08);
+  opacity:0;transform:translateY(14px) scale(.98);transition:opacity .2s,transform .2s}
+.agb-panel.is-open{opacity:1;transform:none}
+.agb-panel[hidden],.agb-backdrop[hidden]{display:none}
+
+.agb-head{position:relative;padding:18px 52px 16px 20px;background:linear-gradient(135deg,var(--teal-soft,#DCEFED),var(--pink-soft,#FBE9EC))}
+.agb-title{font-family:var(--serif,"Fraunces",Georgia,serif);font-size:1.45rem;font-weight:600;color:var(--forest,#2F4A3F);margin:0 0 4px;line-height:1.15}
+.agb-sub{margin:0;font-size:.9rem;line-height:1.45;color:var(--ink,#1F2A26)}
+.agb-cred{white-space:nowrap}
+.agb-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.8);color:var(--forest,#2F4A3F);font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center}
+.agb-close:hover{background:#fff}
+.agb-close:focus-visible{outline:3px solid var(--terra,#C8734F);outline-offset:2px}
+
+.agb-body{padding:16px 20px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.agb-field{display:flex;flex-direction:column;gap:5px;margin:0 0 12px}
+.agb-field label{font-weight:600;font-size:.93rem;color:var(--forest,#2F4A3F)}
+.agb-field label span{font-weight:400;color:var(--muted,#5B6760)}
+.agb-field input,.agb-field textarea{font:inherit;font-size:1rem;width:100%;padding:.65em .85em;border:1.5px solid #DCD3C6;border-radius:12px;
+  background:var(--cream,#FBF6EF);color:var(--ink,#1F2A26)}
+.agb-field textarea{resize:vertical;min-height:84px}
+.agb-field input:focus,.agb-field textarea:focus{outline:none;border-color:var(--terra,#C8734F);box-shadow:0 0 0 4px rgba(200,115,79,.18);background:#fff}
+.agb-field .invalid{border-color:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,.15)}
+.agb-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+
+.agb-send{display:flex;width:100%;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:1.02rem;
+  padding:.8em 1.2em;border:0;border-radius:999px;cursor:pointer;background:var(--terra,#C8734F);color:#fff;
+  box-shadow:0 10px 24px -10px rgba(200,115,79,.8)}
+.agb-send:hover{background:var(--terra-d,#A95A39)}
+.agb-send:disabled{opacity:.7;cursor:progress}
+.agb-send:focus-visible{outline:3px solid var(--forest,#2F4A3F);outline-offset:2px}
+.agb-status{margin:8px 0 0;font-size:.9rem;color:var(--muted,#5B6760);min-height:0}
+.agb-status:empty{display:none}
+.agb-status.is-error{color:#A93226}
+.agb-note{margin:8px 0 0;font-size:.78rem;line-height:1.4;color:var(--muted,#5B6760);text-align:center}
+
+.agb-quick{margin-top:14px;padding-top:12px;border-top:1px solid rgba(47,74,63,.1);text-align:center}
+.agb-text{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:.65em 1em;border-radius:999px;
+  border:2px solid var(--forest,#2F4A3F);color:var(--forest,#2F4A3F);font-weight:700;text-decoration:none;font-size:.97rem}
+.agb-text:hover{background:var(--forest,#2F4A3F);color:#fff}
+.agb-lessons{display:inline-block;margin-top:10px;font-size:.86rem;color:var(--muted,#5B6760)}
+.agb-lessons a{color:var(--terra-d,#A95A39);font-weight:600}
+
+.agb-done{text-align:center;padding:18px 6px 8px}
+.agb-done-icon{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;background:var(--teal-soft,#DCEFED);display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.agb-done h3{font-family:var(--serif,"Fraunces",Georgia,serif);color:var(--forest,#2F4A3F);font-size:1.3rem;margin:0 0 6px}
+.agb-done p{margin:0 0 14px;color:var(--ink,#1F2A26)}
+.agb-done .agb-ref{font-size:.85rem;color:var(--muted,#5B6760)}
+
+/* Phones and tablets: sit above the fixed Call / Text / Book bar */
+@media (max-width:760px){
+  .agb-launch{right:14px;bottom:calc(84px + env(safe-area-inset-bottom));padding:11px 17px 11px 13px;font-size:.97rem}
+  /* When open, the card may sit over the Call / Text / Book bar so the whole form fits on one screen */
+  .agb-panel{left:8px;right:8px;width:auto;bottom:calc(8px + env(safe-area-inset-bottom));
+    max-height:calc(100vh - 16px - env(safe-area-inset-bottom));max-height:calc(100dvh - 16px - env(safe-area-inset-bottom))}
+  .agb-head{padding:13px 50px 11px 18px}
+  .agb-title{font-size:1.35rem;margin-bottom:2px}
+  .agb-sub{font-size:.86rem;line-height:1.38}
+  .agb-body{padding:12px 18px 14px}
+  .agb-field{gap:3px;margin-bottom:8px}
+  .agb-field label{font-size:.91rem}
+  .agb-field input,.agb-field textarea{padding:.55em .8em}
+  .agb-field textarea{min-height:56px}
+  .agb-send{padding:.7em 1.2em}
+  .agb-note{margin-top:6px;font-size:.76rem}
+  .agb-quick{margin-top:10px;padding-top:10px}
+  .agb-text{padding:.58em 1em}
+  .agb-lessons{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .agb-launch,.agb-panel,.agb-backdrop{transition:none}
+}
+
+/* Short phones: tighten a little more so the text button and lessons link stay visible */
+@media (max-width:760px) and (max-height:720px){
+  .agb-head{padding:11px 50px 9px 16px}
+  .agb-body{padding:10px 16px 12px}
+  .agb-field{margin-bottom:7px}
+  .agb-field textarea{min-height:50px}
+  .agb-note{margin-top:5px}
+  .agb-quick{margin-top:8px;padding-top:8px}
+}
+
+/* Phones: hide the short advice note so the text button and lessons link fit without scrolling */
+@media (max-width:760px){.agb-note{display:none}}
