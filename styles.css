@@ -667,6 +667,8 @@ main{overflow-x:clip}
 .hc-notice{align-items:flex-start;border-radius:18px;max-width:34rem;line-height:1.45;font-weight:500}
 .hc-notice .dot{margin-top:.4em}
 .hc-notice strong{font-weight:700}
+.hc-notice-link{color:var(--forest);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.hc-notice-link:hover{color:var(--terra-d)}
 .waitlist-notice{background:var(--cream-2);color:var(--terra-d);border:1px solid rgba(169,90,57,.18);box-shadow:none}
 .waitlist-notice .dot{background:var(--terra-d);box-shadow:none;animation:none}
 .waitlist-notice a{color:var(--forest);font-weight:700}
