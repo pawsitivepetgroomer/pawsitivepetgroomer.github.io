@@ -1343,3 +1343,74 @@ main{overflow-x:clip}
 .book-form .coat-desc[hidden]{display:none!important}
 .book-form .coat-desc strong{color:var(--forest);font-weight:800}
 .book-form .coat-desc em{color:var(--muted);font-style:italic}
+
+/* ---- v4: collapsed "Choose how to start" with drop-down form (local preview) ---- */
+.book-form .profile-mode-title{display:block;font-weight:800;font-size:1.05rem;color:var(--forest);margin:0 0 12px}
+.book-form .profile-mode{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.profile-choice{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  width:100%;min-height:78px;padding:.75em .45em .6em;text-align:center;cursor:pointer;
+  border:2px solid #DCD3C6;border-radius:16px;background:var(--cream);color:var(--forest);
+  font:inherit;transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
+}
+.profile-choice-text{display:flex;flex-direction:column;align-items:center;gap:2px}
+.profile-choice strong{font-size:1rem;line-height:1.2;font-weight:800}
+.profile-choice small{font-size:.8rem;font-weight:600;color:var(--muted);line-height:1.25}
+.profile-chevron{display:block;font-size:.95rem;line-height:1;color:var(--terra);transition:transform .25s ease}
+.profile-choice.active{background:var(--forest);border-color:var(--forest);color:#fff;box-shadow:0 8px 18px -10px rgba(47,74,63,.7)}
+.profile-choice.active small{color:var(--sand)}
+.profile-choice.active .profile-chevron{color:var(--sand);transform:rotate(180deg)}
+.profile-choice:hover{border-color:var(--terra)}
+.profile-choice:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.profile-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.profile-body.open{grid-template-rows:1fr;margin-top:20px;padding-top:20px;border-top:1px solid #E8DFD3}
+.profile-body[hidden]{display:none!important}
+.profile-body-inner{overflow:hidden;min-height:0}
+@media (prefers-reduced-motion:reduce){.profile-body,.profile-chevron{transition:none}}
+@media (max-width:380px){
+  .profile-choice strong{font-size:.92rem}
+  .profile-choice small{font-size:.76rem}
+}
+/* v4 fix: nested spans inside the new buttons should not draw their own boxes */
+.book-form .profile-choice .profile-choice-text{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0;min-height:0;box-shadow:none}
+.book-form .profile-choice strong,.book-form .profile-choice small{border:0;background:none;padding:0;display:block}
+.book-form .profile-choice .profile-chevron{display:block;border:0;background:none;padding:0;min-height:0;box-shadow:none;border-radius:0}
+.book-form .profile-choice.active .profile-choice-text,.book-form .profile-choice.active strong{color:#fff}
+.book-form .profile-choice.active small,.book-form .profile-choice.active .profile-chevron{color:var(--sand)}
+
+/* v5: City + State side by side, even on phones */
+.book-form .city-state{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+.book-form .city-state #f-state{padding-left:10px;padding-right:8px}
+.book-form .city-state .field{margin-bottom:0}
+.book-form .city-state-note{margin:6px 0 16px}
+.book-form #quick-pet{border-top:1px solid #E8DFD3;padding-top:22px;margin-top:6px}
+
+/* v6: dedicated profile page, homepage start card, 4-step detailed wizard */
+a.profile-choice{text-decoration:none}
+.profile-page{padding-top:28px;padding-bottom:48px;background:var(--cream)}
+.profile-page-wrap{max-width:720px}
+.profile-hero{text-align:center;margin:0 0 18px}
+.profile-hero h1{margin:0 0 6px;font-size:clamp(1.7rem,6vw,2.3rem);color:var(--forest)}
+.profile-hero p{margin:0;color:var(--muted)}
+.profile-page .book-form{margin:0}
+.profile-start-card{padding:22px 18px 18px}
+.profile-start-intro{margin:0 0 6px;color:var(--forest);text-align:center}
+.profile-start-hours{margin:0 0 14px;text-align:center;color:var(--muted);font-size:.92rem}
+.profile-start-contact{margin:14px 0 0;text-align:center;color:var(--muted)}
+.profile-start-contact a{font-weight:700}
+.profile-confirm{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#E7F0E8;border:1.5px solid #B7CDBB;color:var(--forest);font-weight:700;line-height:1.45}
+.profile-confirm[hidden]{display:none!important}
+.wizard-progress{margin:0 0 16px}
+.wizard-progress[hidden],.wizard-nav[hidden],.wizard-step[hidden]{display:none!important}
+.wizard-step-label{margin:0 0 8px;font-weight:800;color:var(--forest);text-align:center}
+.wizard-bar{height:8px;border-radius:99px;background:#E8DFD3;overflow:hidden}
+.wizard-bar span{display:block;height:100%;width:25%;background:var(--forest);border-radius:99px;transition:width .25s ease}
+.wizard-nav{display:flex;gap:10px;margin:8px 0 12px}
+.wizard-nav .btn{flex:1;min-height:48px}
+.wizard-nav #wizard-back[hidden]{display:none!important}
+#book-submit[hidden]{display:none!important}
+
+.wizard-nav #wizard-next[hidden]{display:none!important}
+#book .book-copy[hidden]{display:none!important}
+#book .book-grid{grid-template-columns:1fr;max-width:640px}
+#book .profile-start-card{width:100%}

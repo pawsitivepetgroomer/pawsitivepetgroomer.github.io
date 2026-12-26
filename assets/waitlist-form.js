@@ -402,6 +402,48 @@
     return val(form, 'profileMode') === 'quick';
   }
 
+  function profileOpenMode(form) {
+    var mode = val(form, 'profileMode');
+    return mode === 'quick' || mode === 'detailed' ? mode : '';
+  }
+
+  // Copy dog name and breed between Quick and Detailed so typed text is kept.
+  function syncPetBetweenModes(form, from, to) {
+    if (!from || !to || from === to) return;
+    var pairs = [
+      [form.querySelector('#f-quick-dog'), form.querySelector('#f-dog')],
+      [form.querySelector('#f-quick-breed'), form.querySelector('#f-breed')]
+    ];
+    pairs.forEach(function (pair) {
+      var quickEl = pair[0], detEl = pair[1];
+      if (!quickEl || !detEl) return;
+      var src = from === 'quick' ? quickEl : detEl;
+      var dst = to === 'quick' ? quickEl : detEl;
+      if (String(src.value || '').trim()) dst.value = src.value;
+    });
+  }
+
+  // Open "quick" or "detailed"; pass '' to collapse the form.
+  function setProfileMode(form, mode, photosEnabled) {
+    var current = profileOpenMode(form);
+    var next = mode === 'quick' || mode === 'detailed' ? mode : '';
+    if (current && next && current !== next) syncPetBetweenModes(form, current, next);
+    if (next === 'detailed' && current !== 'detailed') wizardStep = 1;
+    if (next) hideConfirm();
+    var input = form.querySelector('#profile-mode-value');
+    if (input) input.value = mode === 'quick' || mode === 'detailed' ? mode : '';
+    updateProfileUi(form, photosEnabled);
+  }
+
+  function scrollToProfileChoices() {
+    var card = document.getElementById('profile-mode');
+    if (!card) return;
+    var header = document.querySelector('.site-header');
+    var offset = (header ? header.getBoundingClientRect().height : 0) + 14;
+    var top = card.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
   function setDisabledWithin(root, disabled) {
     if (!root) return;
     root.querySelectorAll('input, select, textarea').forEach(function (el) {
@@ -425,25 +467,156 @@
     if (info) info.hidden = notVax;
   }
 
-  function updateProfileUi(form, photosEnabled) {
+  var wizardStep = 1;
+  var WIZARD_STEPS = 4;
+
+  function wizardEnabled(form) {
+    return !!form.querySelector('#wizard-progress');
+  }
+
+  function scrollToProfileCard() {
+    var card = document.getElementById('booking-form') || document.getElementById('profile-mode');
+    if (!card) return;
+    var header = document.querySelector('.site-header');
+    var offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+    var top = card.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
+  function setWizardStep(form, step, scroll) {
+    wizardStep = Math.min(WIZARD_STEPS, Math.max(1, step));
+    updateWizardUi(form);
+    if (scroll) scrollToProfileCard();
+  }
+
+  function updateWizardUi(form) {
+    if (!wizardEnabled(form)) return;
+    var mode = profileOpenMode(form);
+    var detailed = mode === 'detailed';
+    var progress = form.querySelector('#wizard-progress');
+    var nav = form.querySelector('#wizard-nav');
+    var back = form.querySelector('#wizard-back');
+    var next = form.querySelector('#wizard-next');
+    var submit = form.querySelector('#book-submit');
+    if (progress) progress.hidden = !detailed;
+    if (nav) nav.hidden = !detailed;
+    form.querySelectorAll('.wizard-step').forEach(function (el) {
+      var step = Number(el.getAttribute('data-step') || '1');
+      var show;
+      if (detailed) show = step === wizardStep;
+      else if (mode === 'quick') show = step === 1;
+      else show = false;
+      el.hidden = !show;
+      if (el.classList.contains('detailed-only')) {
+        setDisabledWithin(el, !detailed || !show);
+      } else {
+        setDisabledWithin(el, !mode || !show);
+      }
+    });
+    var label = form.querySelector('#wizard-step-label');
+    if (label) label.textContent = 'Step ' + wizardStep + ' of ' + WIZARD_STEPS;
+    var bar = form.querySelector('#wizard-bar');
+    if (bar) bar.setAttribute('aria-valuenow', String(wizardStep));
+    var fill = form.querySelector('#wizard-bar-fill');
+    if (fill) fill.style.width = (wizardStep / WIZARD_STEPS * 100) + '%';
+    if (back) back.hidden = !detailed || wizardStep === 1;
+    if (next) next.hidden = !detailed || wizardStep === WIZARD_STEPS;
+    if (submit) {
+      if (!mode) submit.hidden = true;
+      else if (detailed) submit.hidden = wizardStep !== WIZARD_STEPS;
+      else submit.hidden = false;
+    }
+  }
+
+  function clearInvalid(form) {
+    form.querySelectorAll('.invalid').forEach(function (el) {
+      el.classList.remove('invalid');
+      el.removeAttribute('aria-invalid');
+    });
+  }
+
+  function validateStep(form, step) {
+    clearInvalid(form);
+    var ok = true, first = null;
+    function fail(field) {
+      mark(field, true);
+      ok = false;
+      first = first || field;
+    }
     var quick = isQuick(form);
+    if (step === 1 || quick) {
+      var name = val(form, 'name');
+      var phone = val(form, 'phone');
+      var email = val(form, 'email');
+      var cityOnly = val(form, 'city');
+      var state = val(form, 'state');
+      var contact = val(form, 'preferredContact');
+      if (!name) fail(form.elements.name);
+      if (phone.replace(/\D/g, '').length < 10) fail(form.elements.phone);
+      if (!cityOnly) fail(form.elements.city);
+      if (!state) fail(form.querySelector('#f-state'));
+      if (quick && !email) fail(form.elements.email);
+      if (email && !/^\S+@\S+\.\S+$/.test(email)) fail(form.elements.email);
+      if (contact === 'Email' && !/^\S+@\S+\.\S+$/.test(email)) fail(form.elements.email);
+    }
+    if (quick) {
+      if (!val(form, 'quickPetName')) fail(form.querySelector('#f-quick-dog'));
+      if (!val(form, 'quickBreed')) fail(form.querySelector('#f-quick-breed'));
+    }
+    if (!quick && step === 2) {
+      if (!(val(form, 'petName') || val(form, 'dog'))) fail(form.querySelector('#f-dog'));
+      if (!val(form, 'breed')) fail(form.querySelector('#f-breed'));
+      if (!val(form, 'service')) fail(form.elements.service);
+    }
+    return { ok: ok, first: first };
+  }
+
+  function showConfirm(message) {
+    var banner = document.getElementById('profile-confirm');
+    if (!banner) return;
+    banner.textContent = message;
+    banner.hidden = false;
+  }
+
+  function hideConfirm() {
+    var banner = document.getElementById('profile-confirm');
+    if (banner) banner.hidden = true;
+  }
+
+  function updateProfileUi(form, photosEnabled) {
+    var mode = profileOpenMode(form);
+    var open = !!mode;
+    var quick = mode === 'quick';
+    var body = form.querySelector('#profile-body');
+    if (body) {
+      body.classList.toggle('open', open);
+      body.hidden = !open;
+      body.setAttribute('aria-hidden', open ? 'false' : 'true');
+      setDisabledWithin(body, !open);
+    }
+    form.querySelectorAll('.profile-choice').forEach(function (btn) {
+      var active = open && btn.getAttribute('data-profile') === mode;
+      btn.setAttribute('aria-expanded', active ? 'true' : 'false');
+      btn.classList.toggle('active', active);
+    });
     form.querySelectorAll('.detailed-only').forEach(function (el) {
       el.hidden = quick;
-      setDisabledWithin(el, quick);
+      setDisabledWithin(el, quick || !open);
     });
-    var quickNote = form.querySelector('#quick-note-wrap');
-    if (quickNote) {
-      quickNote.hidden = !quick;
-      setDisabledWithin(quickNote, !quick);
-    }
+    form.querySelectorAll('.quick-only').forEach(function (el) {
+      el.hidden = !quick;
+      setDisabledWithin(el, !quick || !open);
+    });
     var emailOpt = form.querySelector('#f-email-opt');
     var email = form.elements.email;
     if (emailOpt) emailOpt.textContent = quick ? '(required)' : '(optional)';
     if (email) email.required = quick;
     var note = form.querySelector('#profile-mode-note');
-    if (note) {
+    if (note && !open) {
+      note.textContent = 'Tap either option above to open the form.';
+    } else if (note) {
       note.textContent = quick
-        ? 'Just your name, phone, email, and city or area. I\u2019ll reach out to help from there.'
+        ? 'Your name, phone, email, city, state, and your dog\u2019s name and breed.'
         : 'Tell me about you and your pet, and add photos if you can.';
     }
     var rabiesPhoto = form.querySelector('#rabies-photo-wrap');
@@ -452,6 +625,7 @@
     if (rabiesOr) rabiesOr.hidden = !photosEnabled;
     updateRabiesUi(form);
     updateServiceUi(form);
+    updateWizardUi(form);
   }
 
   function formatDate(value) {
@@ -466,6 +640,8 @@
   function profileSummary(payload) {
     var parts = ['Profile: ' + payload.profileMode];
     if (payload.profileMode === 'Quick Profile') {
+      if (payload.petName) parts.push('Dog: ' + payload.petName);
+      if (payload.breed) parts.push('Breed: ' + payload.breed);
       if (payload.quickNote) parts.push('What they need help with: ' + payload.quickNote);
       return parts.join(' | ');
     }
@@ -546,9 +722,8 @@
           sel.classList.remove('invalid');
           updateServiceUi(form);
         }
-        if (isQuick(form)) {
-          var det = form.querySelector('input[name="profileMode"][value="detailed"]');
-          if (det) { det.checked = true; updateProfileUi(form, photosEnabled); }
+        if (profileOpenMode(form) !== 'detailed') {
+          setProfileMode(form, 'detailed', photosEnabled);
         }
         setTimeout(function () {
           var n = document.getElementById('f-name');
@@ -559,9 +734,49 @@
 
     if (photosEnabled) bindPhotoSlots(form, status);
 
-    form.querySelectorAll('input[name="profileMode"]').forEach(function (r) {
-      r.addEventListener('change', function () { updateProfileUi(form, photosEnabled); });
+    var nextBtn = form.querySelector('#wizard-next');
+    var backBtn = form.querySelector('#wizard-back');
+    if (nextBtn) nextBtn.addEventListener('click', function () {
+      var result = validateStep(form, wizardStep);
+      var statusEl = document.getElementById('form-status');
+      if (!result.ok) {
+        if (statusEl) statusEl.textContent = 'Please fill in the highlighted fields.';
+        if (result.first) result.first.focus();
+        return;
+      }
+      setWizardStep(form, wizardStep + 1, true);
     });
+    if (backBtn) backBtn.addEventListener('click', function () {
+      setWizardStep(form, wizardStep - 1, true);
+    });
+
+    form.querySelectorAll('.profile-choice').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var want = btn.getAttribute('data-profile');
+        var current = profileOpenMode(form);
+        setProfileMode(form, current === want ? '' : want, photosEnabled);
+      });
+    });
+
+    // /profile/?mode=quick opens Quick Profile.
+    // /profile/?mode=detailed or ?service=... opens Tell Me About Your Pet, step 1.
+    var params = new URLSearchParams(window.location.search || '');
+    var wantedMode = (params.get('mode') || '').toLowerCase();
+    if (wantedMode === 'quick') {
+      setProfileMode(form, 'quick', photosEnabled);
+    } else if (wantedMode === 'detailed' || params.get('service')) {
+      setProfileMode(form, 'detailed', photosEnabled);
+    }
+
+    // "Book" links land on the "Choose how to start" card.
+    document.querySelectorAll('a[href="#book"], a[href="/#book"]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        setTimeout(scrollToProfileChoices, 60);
+      });
+    });
+    if (window.location.hash === '#book') {
+      setTimeout(scrollToProfileChoices, 400);
+    }
     var vaxSel = form.elements.vaccination;
     if (vaxSel) vaxSel.addEventListener('change', function () { updateRabiesUi(form); });
     var coatSel = form.elements.coat;
@@ -573,6 +788,11 @@
       ev.preventDefault();
       status.dataset.busy = '';
       delete status.dataset.busy;
+
+      if (!profileOpenMode(form)) {
+        status.textContent = 'Tap Quick Profile or Tell Me About Your Pet to open the form.';
+        return;
+      }
 
       if (val(form, 'website')) {
         status.textContent = 'Thanks! I will be in touch.';
@@ -594,17 +814,23 @@
       var name = val(form, 'name');
       var phone = val(form, 'phone');
       var email = val(form, 'email');
-      var city = val(form, 'city');
+      var cityOnly = val(form, 'city');
+      var state = val(form, 'state');
+      var city = cityOnly && state ? (cityOnly + ', ' + state) : (cityOnly || state);
       var contact = val(form, 'preferredContact');
       var quick = isQuick(form);
-      var petName = quick ? '' : (val(form, 'petName') || val(form, 'dog'));
-      var breed = quick ? '' : val(form, 'breed');
+      var petName = quick ? val(form, 'quickPetName') : (val(form, 'petName') || val(form, 'dog'));
+      var breed = quick ? val(form, 'quickBreed') : val(form, 'breed');
       var service = quick ? '' : val(form, 'service');
 
       if (!name) fail(form.elements.name);
       if (phone.replace(/\D/g, '').length < 10) fail(form.elements.phone);
-      if (!city) fail(form.elements.city);
-      if (!quick) {
+      if (!cityOnly) fail(form.elements.city);
+      if (!state) fail(form.querySelector('#f-state'));
+      if (quick) {
+        if (!petName) fail(form.querySelector('#f-quick-dog'));
+        if (!breed) fail(form.querySelector('#f-quick-breed'));
+      } else {
         if (!petName) fail(form.elements.petName || form.elements.dog);
         if (!breed) fail(form.elements.breed);
         if (!service) fail(form.elements.service);
@@ -615,6 +841,10 @@
 
       if (!ok) {
         status.textContent = 'Please fill in the highlighted fields.';
+        if (wizardEnabled(form) && !quick && first) {
+          var host = first.closest('[data-step]');
+          if (host) setWizardStep(form, Number(host.getAttribute('data-step') || '1'), true);
+        }
         if (first) first.focus();
         return;
       }
@@ -633,6 +863,7 @@
         phone: phone,
         email: email,
         city: city,
+        state: state,
         preferredContact: contact,
         petName: petName,
         breed: breed,
@@ -688,10 +919,20 @@
           } else {
             status.textContent = 'Thanks! I got your request and will get back to you soon.' + ref + ' You can also call or text ' + PHONE + '.';
           }
+          var thanks = status.textContent;
           form.reset();
+          var modeInput = form.querySelector('#profile-mode-value');
+          if (modeInput) {
+            modeInput.value = '';
+            modeInput.setAttribute('value', '');
+            modeInput.defaultValue = '';
+          }
+          wizardStep = 1;
           updateCoatDesc(form);
           clearAllPhotos();
           updateProfileUi(form, photosEnabled);
+          showConfirm(thanks || 'Thanks! I got your request and will get back to you soon.');
+          scrollToProfileCard();
           if (form.elements.preferredContact && form.elements.preferredContact.value === '') {
             var textOpt = form.querySelector('input[name="preferredContact"][value="Text"]');
             if (textOpt) textOpt.checked = true;
