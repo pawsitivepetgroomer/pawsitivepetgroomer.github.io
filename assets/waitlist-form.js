@@ -10,15 +10,28 @@
 (function () {
   'use strict';
 
-  var MAX_PHOTOS = 3;
+  // Detailed Pet Profile: 3 labeled pet photos + 1 optional rabies record photo.
+  var MAX_PHOTOS = 4;
   var MAX_EDGE = 1600;
   var JPEG_QUALITY = 0.85;
   var MAX_ORIGINAL_BYTES = 15 * 1024 * 1024;
   var MAX_DATAURL_CHARS = 2800000;
+  // Keep the whole request light: all photos together stay under this many
+  // base64 characters (about 4.5 MB), shrinking a little more if needed.
+  var MAX_TOTAL_PHOTO_CHARS = 6000000;
+
+  // Photo slots, in the order they are sent. The label is written into the
+  // notes so each saved photo can be matched to its spot by its number.
+  var PHOTO_SLOTS = [
+    { key: 'current', label: 'Current condition of your pet', file: 'current-condition' },
+    { key: 'favorite', label: 'Favorite look & haircut', file: 'favorite-look' },
+    { key: 'fun', label: 'A fun picture of your pet', file: 'fun-photo' },
+    { key: 'rabies', label: 'Rabies record', file: 'rabies-record' }
+  ];
   var PHONE = '(801) 577-6782';
   var EMAIL = 'pawsitivepetgroomer@gmail.com';
 
-  var compressedPhotos = [];
+  var slotPhotos = {}; // key -> { dataUrl: '...', name: 'current-condition-....jpg' }
 
   function liveScriptUrl(url) {
     return /^https:\/\/script\.google\.com\//.test(url || '');
@@ -59,6 +72,11 @@
     return Array.prototype.map.call(nodes, function (n) { return n.value; });
   }
 
+  function medicalFlags(form) {
+    var nodes = form.querySelectorAll('input[name="medicalFlags"]:checked');
+    return Array.prototype.map.call(nodes, function (n) { return n.value; });
+  }
+
   function isDropIn(service) {
     return /drop-?in/i.test(service || '');
   }
@@ -82,6 +100,15 @@
   }
 
   function updateServiceUi(form) {
+    if (isQuick(form)) {
+      var qSubmit = form.querySelector('#book-submit');
+      var qStatus = form.querySelector('#form-status');
+      if (qSubmit) qSubmit.textContent = 'Send Quick Request';
+      if (qStatus && !qStatus.dataset.busy) {
+        qStatus.textContent = 'Send your quick request and I\u2019ll be in touch soon. Prefer to talk? Call or text ' + PHONE + '.';
+      }
+      return;
+    }
     var service = val(form, 'service');
     var submit = form.querySelector('#book-submit');
     var status = form.querySelector('#form-status');
@@ -183,7 +210,7 @@
     return canvas.toDataURL('image/jpeg', quality);
   }
 
-  function compressImage(file) {
+  function compressImage(file, keepDetail) {
     return new Promise(function (resolve, reject) {
       if (!file || !isAllowedImage(file)) {
         reject(new Error('Please choose a JPEG, PNG, WebP, or HEIC photo.'));
@@ -194,7 +221,12 @@
         return;
       }
       loadImage(file).then(function (img) {
-        var attempts = [
+        var attempts = keepDetail ? [
+          { edge: 1800, quality: 0.88 },
+          { edge: 1800, quality: 0.78 },
+          { edge: 1500, quality: 0.7 },
+          { edge: 1200, quality: 0.6 }
+        ] : [
           { edge: MAX_EDGE, quality: JPEG_QUALITY },
           { edge: MAX_EDGE, quality: 0.72 },
           { edge: 1200, quality: 0.7 },
@@ -221,56 +253,93 @@
     });
   }
 
-  function renderPhotoPreviews() {
-    var previews = document.getElementById('wl-photo-previews');
-    if (!previews) return;
-    if (!compressedPhotos.length) {
-      previews.hidden = true;
-      previews.innerHTML = '';
-      return;
-    }
-    previews.hidden = false;
-    previews.innerHTML = compressedPhotos.map(function (src, i) {
-      return '<figure><img src="' + src + '" alt="Dog photo ' + (i + 1) + ' ready to send">' +
-        '<button type="button" class="wl-photo-remove" data-i="' + i + '" aria-label="Remove photo ' + (i + 1) + '">&times;</button></figure>';
-    }).join('');
+  function slotInfo(key) {
+    for (var i = 0; i < PHOTO_SLOTS.length; i++) if (PHOTO_SLOTS[i].key === key) return PHOTO_SLOTS[i];
+    return null;
   }
 
-  function bindPhotoInput(form, status) {
-    var input = form.querySelector('#wl-photos');
-    var previews = form.querySelector('#wl-photo-previews');
-    if (!input || !previews) return;
-    input.setAttribute('aria-describedby', 'wl-photo-note');
-    input.setAttribute('aria-labelledby', 'wl-photos-label');
-    previews.addEventListener('click', function (ev) {
-      var btn = ev.target.closest('.wl-photo-remove');
-      if (!btn) return;
-      compressedPhotos.splice(Number(btn.getAttribute('data-i')), 1);
-      renderPhotoPreviews();
+  function renderSlotPreview(key) {
+    var box = document.getElementById('preview-' + key);
+    var slot = document.querySelector('.photo-slot[data-photo-slot="' + key + '"]');
+    var info = slotInfo(key);
+    if (!box || !info) return;
+    var photo = slotPhotos[key];
+    if (slot) slot.classList.toggle('has-photo', !!photo);
+    if (!photo) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = '<figure><img src="' + photo.dataUrl + '" alt="' + info.label.replace(/&/g, '&amp;') + ' photo ready to send">' +
+      '<button type="button" class="wl-photo-remove" data-slot="' + key + '" aria-label="Remove ' + info.label.replace(/&/g, '&amp;') + ' photo">&times;</button></figure>';
+  }
+
+  function clearAllPhotos() {
+    slotPhotos = {};
+    PHOTO_SLOTS.forEach(function (slot) { renderSlotPreview(slot.key); });
+  }
+
+  // Photos in send order (only the slots that have a photo).
+  function collectedPhotos(includeRabies) {
+    var out = [];
+    PHOTO_SLOTS.forEach(function (slot) {
+      if (slot.key === 'rabies' && !includeRabies) return;
+      if (slotPhotos[slot.key]) out.push({ key: slot.key, label: slot.label, name: slotPhotos[slot.key].name, dataUrl: slotPhotos[slot.key].dataUrl });
     });
-    input.addEventListener('change', function () {
-      var files = Array.prototype.slice.call(input.files || [], 0);
-      input.value = '';
-      var room = MAX_PHOTOS - compressedPhotos.length;
-      if (room <= 0) {
-        status.textContent = 'You can add up to 3 photos.';
-        return;
-      }
-      if (files.length > room) {
-        files = files.slice(0, room);
-        status.textContent = 'Only the first ' + room + ' photo' + (room === 1 ? '' : 's') + ' could be added (3 is the limit).';
-      }
-      files.reduce(function (chain, file) {
-        return chain.then(function () {
-          return compressImage(file).then(function (dataUrl) {
-            compressedPhotos.push(dataUrl);
-            renderPhotoPreviews();
-          });
+    return out.slice(0, MAX_PHOTOS);
+  }
+
+  function safeFileBit(text) {
+    return String(text || '').toLowerCase().replace(/\.[a-z0-9]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30);
+  }
+
+  function bindPhotoSlots(form, status) {
+    form.querySelectorAll('input[type="file"][data-photo-slot]').forEach(function (input) {
+      var key = input.getAttribute('data-photo-slot');
+      var info = slotInfo(key);
+      if (!info) return;
+      input.addEventListener('change', function () {
+        var file = (input.files || [])[0];
+        input.value = '';
+        if (!file) return;
+        compressImage(file, key === 'rabies').then(function (dataUrl) {
+          var bit = safeFileBit(file.name);
+          slotPhotos[key] = { dataUrl: dataUrl, name: info.file + (bit ? '-' + bit : '') + '.jpg' };
+          renderSlotPreview(key);
+        }).catch(function (err) {
+          status.textContent = err.message || 'That photo could not be added.';
         });
-      }, Promise.resolve()).catch(function (err) {
-        status.textContent = err.message || 'That photo could not be added.';
       });
     });
+    form.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.wl-photo-remove[data-slot]');
+      if (!btn) return;
+      var key = btn.getAttribute('data-slot');
+      delete slotPhotos[key];
+      renderSlotPreview(key);
+      var add = form.querySelector('label[for="photo-' + key + '"]');
+      if (add) add.focus({ preventScroll: true });
+    });
+  }
+
+  // If all photos together are large, shrink them a step at a time.
+  function fitPhotoBudget(list) {
+    var total = list.reduce(function (n, p) { return n + p.dataUrl.length; }, 0);
+    if (total <= MAX_TOTAL_PHOTO_CHARS || !list.length) return Promise.resolve(list);
+    return Promise.all(list.map(function (p) {
+      return new Promise(function (resolve) {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var smaller = encodeJpeg(img, p.key === 'rabies' ? 1400 : 1100, 0.68);
+            resolve({ key: p.key, label: p.label, name: p.name, dataUrl: smaller.length < p.dataUrl.length ? smaller : p.dataUrl });
+          } catch (e) { resolve(p); }
+        };
+        img.onerror = function () { resolve(p); };
+        img.src = p.dataUrl;
+      });
+    }));
   }
 
   function mailtoBody(payload, photosOmitted) {
@@ -289,7 +358,12 @@
       'Service: ' + payload.service,
       'Preferred day/time: ' + payload.preferred,
       'Needs: ' + (payload.flags || []).join(', '),
+      'Medical awareness: ' + (payload.medicalFlags || []).join(', '),
+      'Medical awareness details: ' + (payload.medicalNotes || ''),
+      'Behaviors / working with your pet: ' + (payload.behaviorNotes || ''),
+      'Last health check / vet visit: ' + (payload.lastVetVisit || '') + (payload.lastVetVisitNote ? ' (' + payload.lastVetVisitNote + ')' : ''),
       'Vaccination: ' + payload.vaccination,
+      'Profile: ' + (payload.profileMode || ''),
       '',
       'What they are hoping for:',
       payload.lookingFor || '',
@@ -324,6 +398,129 @@
     });
   }
 
+  function isQuick(form) {
+    return val(form, 'profileMode') === 'quick';
+  }
+
+  function setDisabledWithin(root, disabled) {
+    if (!root) return;
+    root.querySelectorAll('input, select, textarea').forEach(function (el) {
+      if (disabled) {
+        if (el.required) el.dataset.wasRequired = '1';
+        el.required = false;
+        el.disabled = true;
+      } else {
+        el.disabled = false;
+        if (el.dataset.wasRequired === '1') el.required = true;
+      }
+    });
+  }
+
+  function updateRabiesUi(form) {
+    var vax = val(form, 'vaccination');
+    var notVax = vax === 'Not vaccinated';
+    var reason = form.querySelector('#vax-reason-wrap');
+    var info = form.querySelector('#rabies-info');
+    if (reason) reason.hidden = !notVax;
+    if (info) info.hidden = notVax;
+  }
+
+  function updateProfileUi(form, photosEnabled) {
+    var quick = isQuick(form);
+    form.querySelectorAll('.detailed-only').forEach(function (el) {
+      el.hidden = quick;
+      setDisabledWithin(el, quick);
+    });
+    var quickNote = form.querySelector('#quick-note-wrap');
+    if (quickNote) {
+      quickNote.hidden = !quick;
+      setDisabledWithin(quickNote, !quick);
+    }
+    var emailOpt = form.querySelector('#f-email-opt');
+    var email = form.elements.email;
+    if (emailOpt) emailOpt.textContent = quick ? '(required)' : '(optional)';
+    if (email) email.required = quick;
+    var note = form.querySelector('#profile-mode-note');
+    if (note) {
+      note.textContent = quick
+        ? 'Just your name, phone, email, and city or area. I\u2019ll reach out to help from there.'
+        : 'Tell me about you and your pet, and add photos if you can.';
+    }
+    var rabiesPhoto = form.querySelector('#rabies-photo-wrap');
+    var rabiesOr = form.querySelector('#rabies-or');
+    if (rabiesPhoto) rabiesPhoto.hidden = !photosEnabled;
+    if (rabiesOr) rabiesOr.hidden = !photosEnabled;
+    updateRabiesUi(form);
+    updateServiceUi(form);
+  }
+
+  function formatDate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+    if (!m) return value || '';
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return months[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1];
+  }
+
+  // Readable summary added to Notes, so every new detail shows in the email
+  // and sheet even if the backend only reads the original fields.
+  function profileSummary(payload) {
+    var parts = ['Profile: ' + payload.profileMode];
+    if (payload.profileMode === 'Quick Profile') {
+      if (payload.quickNote) parts.push('What they need help with: ' + payload.quickNote);
+      return parts.join(' | ');
+    }
+    if (payload.size) parts.push('Size: ' + payload.size);
+    if (payload.weight) parts.push('Weight: ' + payload.weight);
+    if (payload.medicalFlags && payload.medicalFlags.length) parts.push('Medical awareness: ' + payload.medicalFlags.join(', '));
+    if (payload.medicalNotes) parts.push('Medical awareness details: ' + payload.medicalNotes);
+    if (payload.behaviorNotes) parts.push('Behaviors / working with pet: ' + payload.behaviorNotes);
+    if (payload.lastVetVisit || payload.lastVetVisitNote) {
+      parts.push('Last health check / vet visit: ' + [payload.lastVetVisit, payload.lastVetVisitNote].filter(Boolean).join(' - '));
+    }
+    if (payload.vaccination === 'Not vaccinated' && payload.notVaccinatedReason) {
+      parts.push('Reason not vaccinated: ' + payload.notVaccinatedReason);
+    }
+    if (payload.vaccination !== 'Not vaccinated') {
+      if (payload.rabiesExpiration) parts.push('Rabies expires: ' + formatDate(payload.rabiesExpiration));
+      if (payload.rabiesClinic) parts.push('Rabies clinic / tag #: ' + payload.rabiesClinic);
+    }
+    if (payload.photoLabels && payload.photoLabels.length) {
+      parts.push('Photos sent, in order: ' + payload.photoLabels.map(function (l, i) { return (i + 1) + ') ' + l; }).join('; '));
+    }
+    return parts.join(' | ');
+  }
+
+  // Coat type descriptions shown under the Coat type dropdown.
+  var COAT_INFO = {
+    'Smooth / Short': ['One short layer lying flat and close to the body.', 'Beagle, Boxer, Frenchie, Pug, Smooth Dachshund.'],
+    'Double Coat': ['Soft, thick undercoat under longer guard hairs; sheds seasonally.', 'Husky, Golden Retriever, German Shepherd, Corgi, Pomeranian, Lab.'],
+    'Curly / Wavy (Fleece or Wool)': ['Continuous curls or waves that trap loose hair and tangle easily without regular brushing.', 'Poodle, Goldendoodle, Bichon, Maltipoo.'],
+    'Long / Silky (Drop Coat)': ['Long, flowing silky or cottony hair that tangles around ears, collar, and armpits.', 'Shih Tzu, Yorkie, Maltese, Havanese.'],
+    'Wiry / Coarse (Broken)': ['Crisp, bristly, or scruffy outer texture, often with a beard and eyebrows.', 'Schnauzer, Westie, Border Terrier, Jack Russell.'],
+    'Combination / Feathered': ['Shorter coat on the body with longer feathering on the ears, chest, legs, or tail.', 'Cocker Spaniel, Setter, Papillon, Border Collie, Long-haired Dachshund.'],
+    'Hairless / Corded / Specialty': ['Little to no hair needing gentle skin care, or corded coats needing specialized care.', 'Chinese Crested, Xolo, Puli.'],
+    'Mixed / Not sure': ['Not sure which fits? No worries \u2014 just add a current photo of your pet below and I\u2019ll take a look!', '']
+  };
+
+  function esc(text) {
+    return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function updateCoatDesc(form) {
+    var box = document.getElementById('coat-desc');
+    if (!box) return;
+    var coat = val(form, 'coat');
+    var info = COAT_INFO[coat];
+    if (!coat || !info) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    box.innerHTML = '<strong>' + esc(coat) + '</strong> \u2014 ' + esc(info[0]) +
+      (info[1] ? ' <em>Examples: ' + esc(info[1]) + '</em>' : '');
+    box.hidden = false;
+  }
+
   function onReady() {
     var form = document.getElementById('booking-form');
     if (!form) return;
@@ -349,6 +546,10 @@
           sel.classList.remove('invalid');
           updateServiceUi(form);
         }
+        if (isQuick(form)) {
+          var det = form.querySelector('input[name="profileMode"][value="detailed"]');
+          if (det) { det.checked = true; updateProfileUi(form, photosEnabled); }
+        }
         setTimeout(function () {
           var n = document.getElementById('f-name');
           if (n) n.focus({ preventScroll: true });
@@ -356,7 +557,17 @@
       });
     });
 
-    if (photosEnabled) bindPhotoInput(form, status);
+    if (photosEnabled) bindPhotoSlots(form, status);
+
+    form.querySelectorAll('input[name="profileMode"]').forEach(function (r) {
+      r.addEventListener('change', function () { updateProfileUi(form, photosEnabled); });
+    });
+    var vaxSel = form.elements.vaccination;
+    if (vaxSel) vaxSel.addEventListener('change', function () { updateRabiesUi(form); });
+    var coatSel = form.elements.coat;
+    if (coatSel) coatSel.addEventListener('change', function () { updateCoatDesc(form); });
+    updateCoatDesc(form);
+    updateProfileUi(form, photosEnabled);
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -385,16 +596,20 @@
       var email = val(form, 'email');
       var city = val(form, 'city');
       var contact = val(form, 'preferredContact');
-      var petName = val(form, 'petName') || val(form, 'dog');
-      var breed = val(form, 'breed');
-      var service = val(form, 'service');
+      var quick = isQuick(form);
+      var petName = quick ? '' : (val(form, 'petName') || val(form, 'dog'));
+      var breed = quick ? '' : val(form, 'breed');
+      var service = quick ? '' : val(form, 'service');
 
       if (!name) fail(form.elements.name);
       if (phone.replace(/\D/g, '').length < 10) fail(form.elements.phone);
       if (!city) fail(form.elements.city);
-      if (!petName) fail(form.elements.petName || form.elements.dog);
-      if (!breed) fail(form.elements.breed);
-      if (!service) fail(form.elements.service);
+      if (!quick) {
+        if (!petName) fail(form.elements.petName || form.elements.dog);
+        if (!breed) fail(form.elements.breed);
+        if (!service) fail(form.elements.service);
+      }
+      if (quick && !email) fail(form.elements.email);
       if (email && !/^\S+@\S+\.\S+$/.test(email)) fail(form.elements.email);
       if (contact === 'Email' && !/^\S+@\S+\.\S+$/.test(email)) fail(form.elements.email);
 
@@ -404,9 +619,16 @@
         return;
       }
 
+      var vaccination = quick ? '' : val(form, 'vaccination');
+      var notVax = vaccination === 'Not vaccinated';
+      var canSendPhotos = !quick && photosEnabled;
+      var rabiesShown = canSendPhotos && !notVax;
+      var chosen = canSendPhotos ? collectedPhotos(rabiesShown) : [];
+
       var payload = {
         type: isDropIn(service) ? 'drop-in' : (isWaitlistGroom(service) ? 'waitlist' : 'lead'),
-        source: isWaitlistGroom(service) ? 'Website waitlist form' : 'Website booking request form',
+        source: quick ? 'Website quick profile form' : (isWaitlistGroom(service) ? 'Website waitlist form' : 'Website booking request form'),
+        profileMode: quick ? 'Quick Profile' : 'Detailed Pet Profile',
         name: name,
         phone: phone,
         email: email,
@@ -414,21 +636,44 @@
         preferredContact: contact,
         petName: petName,
         breed: breed,
-        age: val(form, 'age'),
-        weight: val(form, 'weight'),
-        coat: val(form, 'coat'),
-        size: val(form, 'size'),
-        service: service,
-        serviceText: service,
-        preferred: val(form, 'preferred'),
-        flags: flags(form),
-        lookingFor: val(form, 'lookingFor'),
-        healthNotes: val(form, 'healthNotes'),
-        vaccination: val(form, 'vaccination'),
-        notes: val(form, 'notes'),
-        photos: liveScriptUrl(cfg.scriptUrl) ? compressedPhotos.slice(0, MAX_PHOTOS) : []
+        age: quick ? '' : val(form, 'age'),
+        weight: quick ? '' : val(form, 'weight'),
+        coat: quick ? '' : val(form, 'coat'),
+        size: quick ? '' : val(form, 'size'),
+        service: quick ? 'Quick Profile inquiry' : service,
+        serviceText: quick ? 'Quick Profile inquiry' : service,
+        preferred: quick ? '' : val(form, 'preferred'),
+        flags: quick ? [] : flags(form),
+        medicalFlags: quick ? [] : medicalFlags(form),
+        medicalNotes: quick ? '' : val(form, 'medicalNotes'),
+        behaviorNotes: quick ? '' : val(form, 'behaviorNotes'),
+        lastVetVisit: quick ? '' : val(form, 'lastVetVisit'),
+        lastVetVisitNote: quick ? '' : val(form, 'lastVetVisitNote'),
+        lookingFor: quick ? '' : val(form, 'lookingFor'),
+        healthNotes: quick ? '' : val(form, 'healthNotes'),
+        vaccination: vaccination,
+        notVaccinatedReason: (!quick && notVax) ? val(form, 'notVaccinatedReason') : '',
+        rabiesExpiration: (!quick && !notVax) ? val(form, 'rabiesExpiration') : '',
+        rabiesClinic: (!quick && !notVax) ? val(form, 'rabiesClinic') : '',
+        quickNote: quick ? val(form, 'quickNote') : '',
+        notes: quick ? '' : val(form, 'notes'),
+        photoLabels: [],
+        photoNames: [],
+        photos: []
       };
 
+      function finishPayload(list) {
+        payload.photoLabels = list.map(function (p) { return p.label; });
+        payload.photoNames = list.map(function (p) { return p.name; });
+        // Plain data-URL strings, the format the Apps Script photo saver reads.
+        payload.photos = liveScriptUrl(cfg.scriptUrl) ? list.map(function (p) { return p.dataUrl; }) : [];
+        var summary = profileSummary(payload);
+        payload.notes = payload.notes ? (payload.notes + '\n\n' + summary) : summary;
+        if (quick) payload.lookingFor = payload.quickNote;
+        sendPayload(payload, list.length);
+      }
+
+      function sendPayload(payload, photoCount) {
       if (liveScriptUrl(cfg.scriptUrl)) {
         status.dataset.busy = '1';
         status.textContent = 'Sending your request…';
@@ -444,8 +689,9 @@
             status.textContent = 'Thanks! I got your request and will get back to you soon.' + ref + ' You can also call or text ' + PHONE + '.';
           }
           form.reset();
-          compressedPhotos = [];
-          renderPhotoPreviews();
+          updateCoatDesc(form);
+          clearAllPhotos();
+          updateProfileUi(form, photosEnabled);
           if (form.elements.preferredContact && form.elements.preferredContact.value === '') {
             var textOpt = form.querySelector('input[name="preferredContact"][value="Text"]');
             if (textOpt) textOpt.checked = true;
@@ -460,15 +706,18 @@
         return;
       }
 
-      var subject = (isDropIn(service) ? 'Drop-In Care request: ' : (isWaitlistGroom(service) ? 'Waitlist request: ' : 'Request: ')) +
-        petName + ' (' + service + ')';
-      var photosOmitted = photosEnabled && compressedPhotos.length > 0;
+      var subject = quick ? ('Quick Profile inquiry: ' + name) : ((isDropIn(service) ? 'Drop-In Care request: ' : (isWaitlistGroom(service) ? 'Waitlist request: ' : 'Request: ')) +
+        petName + ' (' + service + ')');
+      var photosOmitted = photoCount > 0;
       window.location.href = 'mailto:' + encodeURIComponent(cfg.email) +
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(mailtoBody(payload, photosOmitted));
       status.textContent = photosOmitted
         ? 'Opening your email app. Photos cannot be attached this way — please text a picture to ' + PHONE + ' after you send the email. If nothing happens, email ' + cfg.email + ' or call or text ' + PHONE + '.'
         : 'Opening your email app. If nothing happens, email ' + cfg.email + ' or call or text ' + PHONE + '.';
+      }
+
+      fitPhotoBudget(chosen).then(finishPayload, function () { finishPayload(chosen); });
     });
   }
 
