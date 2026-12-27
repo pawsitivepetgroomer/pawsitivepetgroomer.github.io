@@ -146,6 +146,12 @@
     var wanted = params.get('service') || '';
     var sel = form.elements.service;
     if (!wanted || !sel) return;
+    var aliases = {
+      'ask a groomer lessons': 'Home Grooming Lessons',
+      'learn to groom at home': 'Home Grooming Lessons'
+    };
+    var alias = aliases[wanted.toLowerCase()];
+    if (alias) wanted = alias;
     var match = Array.prototype.find.call(sel.options, function (o) {
       return o.value === wanted || o.value.toLowerCase().indexOf(wanted.toLowerCase()) !== -1;
     });
@@ -374,6 +380,9 @@
       'Other notes:',
       payload.notes || ''
     ];
+    if (payload.agreementAccepted === 'Yes' && String(payload.notes || '').indexOf('Grooming Agreement: Accepted') === -1) {
+      lines.push('', 'Grooming Agreement: Accepted');
+    }
     if (photosOmitted) {
       lines.push('', 'Photos: the client selected photos, but email cannot attach them. Please ask them to text a picture to ' + PHONE + '.');
     }
@@ -663,6 +672,7 @@
     if (payload.photoLabels && payload.photoLabels.length) {
       parts.push('Photos sent, in order: ' + payload.photoLabels.map(function (l, i) { return (i + 1) + ') ' + l; }).join('; '));
     }
+    if (payload.agreementAccepted === 'Yes') parts.push('Grooming Agreement: Accepted');
     return parts.join(' | ');
   }
 
@@ -767,6 +777,14 @@
     } else if (wantedMode === 'detailed' || params.get('service')) {
       setProfileMode(form, 'detailed', photosEnabled);
     }
+    var waitlistNote = (params.get('note') || '').trim();
+    if (!waitlistNote && (params.get('waitlist') || '').toLowerCase() === 'tn') {
+      waitlistNote = 'Crossville, TN Waitlist';
+    }
+    if (waitlistNote) {
+      var noteField = form.querySelector('#f-quick-note');
+      if (noteField && !noteField.value) noteField.value = waitlistNote.slice(0, 180);
+    }
 
     // "Book" links land on the "Choose how to start" card.
     document.querySelectorAll('a[href="#book"], a[href="/#book"]').forEach(function (a) {
@@ -839,11 +857,28 @@
       if (email && !/^\S+@\S+\.\S+$/.test(email)) fail(form.elements.email);
       if (contact === 'Email' && !/^\S+@\S+\.\S+$/.test(email)) fail(form.elements.email);
 
+      var agreement = form.querySelector('#f-agreement');
+      var agreementError = form.querySelector('#agreement-error');
+      var needsAgreement = !quick && !!agreement;
+      if (needsAgreement && !agreement.checked) {
+        mark(agreement, true);
+        ok = false;
+        first = first || agreement;
+        if (agreementError) agreementError.hidden = false;
+      } else if (agreementError) {
+        agreementError.hidden = true;
+      }
+
       if (!ok) {
         status.textContent = 'Please fill in the highlighted fields.';
         if (wizardEnabled(form) && !quick && first) {
           var host = first.closest('[data-step]');
           if (host) setWizardStep(form, Number(host.getAttribute('data-step') || '1'), true);
+        }
+        if (needsAgreement && agreement && !agreement.checked && first === agreement) {
+          status.textContent = 'Please check the box to agree to the care & cancellation policies before sending.';
+        } else {
+          status.textContent = 'Please fill in the highlighted fields.';
         }
         if (first) first.focus();
         return;
@@ -888,6 +923,7 @@
         rabiesClinic: (!quick && !notVax) ? val(form, 'rabiesClinic') : '',
         quickNote: quick ? val(form, 'quickNote') : '',
         notes: quick ? '' : val(form, 'notes'),
+        agreementAccepted: (!quick && agreement && agreement.checked) ? 'Yes' : '',
         photoLabels: [],
         photoNames: [],
         photos: []
