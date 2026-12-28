@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Create Your Profile | Jessica Jean Pawsitivepetgroomer</title>
-  <meta name="description" content="Jessica Jean Pawsitivepetgroomer (Jessica Jean LLC). 26 years in the animal industry. Master Groomer. All-breed dog grooming in Utah. Now booking in-home grooming for small dogs (20 lb limit), Drop-In Care, and home grooming lessons. Salon grooming is coming soon. Specializing in geriatric, special handling, disabled, body-trauma, and anxious pets.">
+  <meta name="description" content="Jessica Jean Pawsitivepetgroomer (Jessica Jean LLC). 26 years in the animal industry. Master Groomer. All-breed dog grooming in Utah. Now booking in-salon grooming at Pet Perfect Pet Salon in Eagle Mountain and Pleasant Grove, in-home grooming for small dogs (20 lb limit), Drop-In Care, and home grooming lessons. Specializing in geriatric, special handling, disabled, body-trauma, and anxious pets.">
   <meta name="theme-color" content="#2F4A3F">
   <meta property="og:title" content="Jessica Jean Pawsitivepetgroomer: Dog Grooming in Utah">
   <meta property="og:description" content="Going Above and Beyond Dog Grooming. 26 years in the animal industry · Master Groomer. Call or text (801) 577-6782.">
@@ -127,6 +127,35 @@
             </div>
           </fieldset>
 
+          <div class="field quick-only salon-location-field" id="quick-salon-location-wrap" hidden>
+            <p class="salon-quick-tag" id="quick-salon-tag" hidden><span class="open-tag">In-Salon Grooming</span></p>
+            <p class="sub-legend salon-loc-label">Preferred Salon Location <span class="opt">(optional)</span></p>
+            <div class="salon-loc-choices" role="radiogroup" aria-label="Preferred Salon Location">
+                <label><input type="radio" name="quickSalonLocation" value="Pet Perfect Pet Salon — Eagle Mountain, UT"><span><strong>Pet Perfect Pet Salon</strong><small>Eagle Mountain, UT</small></span></label>
+                <label><input type="radio" name="quickSalonLocation" value="Pet Perfect Pet Salon — Pleasant Grove, UT"><span><strong>Pet Perfect Pet Salon</strong><small>Pleasant Grove, UT</small></span></label>
+                <label><input type="radio" name="quickSalonLocation" value="Either Pet Perfect location / first available"><span><strong>Either Pet Perfect location / first available</strong></span></label>
+              </div>
+            <div class="pp-avail">
+              <p class="pp-avail-title">Available Days by Location</p>
+              <div class="pp-avail-loc">
+                <p class="pp-avail-city">Eagle Mountain, UT</p>
+                <p class="pp-avail-days"><strong>December:</strong> Thu 31</p>
+                <p class="pp-avail-days"><strong>January:</strong> 4, 6, 8, 15, 29</p>
+                <p class="pp-avail-hours">Salon hours: Mon&ndash;Fri, 7 AM&ndash;5 PM</p>
+                <a class="btn btn-primary btn-sm" href="https://booking.moego.pet/ol/PetPerfectGroomingEagleMountain/book" target="_blank" rel="noopener">Book Online (MoeGo) &mdash; Eagle Mountain</a>
+              </div>
+              <div class="pp-avail-loc">
+                <p class="pp-avail-city">Pleasant Grove, UT</p>
+                <p class="pp-avail-days"><strong>December:</strong> Mon 28, Tue 29, Wed 30</p>
+                <p class="pp-avail-days"><strong>January:</strong> 5, 7, 11, 12, 13, 14, 18, 19, 20, 21, 25, 26, 27, 28</p>
+                <p class="pp-avail-hours">Salon hours: Mon&ndash;Fri, 8:30 AM&ndash;5 PM</p>
+                <a class="btn btn-primary btn-sm" href="https://booking.moego.pet/ol/PetPerfect/book" target="_blank" rel="noopener">Book Online (MoeGo) &mdash; Pleasant Grove</a>
+              </div>
+              <p class="pp-avail-note">You can book with me directly, or book online through Pet Perfect&rsquo;s MoeGo booking &mdash; just ask for <strong>Jessica Jean</strong> or select me as your groomer.</p>
+              <p class="pp-avail-note pp-site-note">You can also book online directly with Pet Perfect Pet Salon: <a href="https://petperfectpetgrooming.com/" target="_blank" rel="noopener noreferrer">petperfectpetgrooming.com</a></p>
+            </div>
+          </div>
+
           <div class="field quick-only" id="quick-note-wrap" hidden>
             <label for="f-quick-note">What can I help with? <span class="opt">(optional)</span></label>
             <textarea id="f-quick-note" name="quickNote" rows="3" placeholder="Drop-In Care, in-home grooming, lessons, or a quick question..."></textarea>
@@ -181,7 +210,7 @@
                 <label><input type="radio" name="size" value="Large (50-80 lb)"><span>Large<small>50&ndash;80 lb</small></span></label>
                 <label><input type="radio" name="size" value="Extra Large (80+ lb)"><span>Extra Large<small>80+ lb</small></span></label>
               </div>
-              <p class="form-hint size-hint" id="size-hint">In-home grooming and Drop-In Care are for small dogs, 20 lb and under, and are now booking. Salon grooming is coming soon &mdash; choosing it adds you to the waiting list.</p>
+              <p class="form-hint size-hint" id="size-hint">In-home grooming and Drop-In Care are for small dogs, 20 lb and under, and are now booking. In-salon grooming is now booking at Pet Perfect Pet Salon in Eagle Mountain and Pleasant Grove.</p>
             </fieldset>
           </fieldset>
 
@@ -190,7 +219,7 @@
             <div class="field"><label for="f-service">Service</label>
               <select id="f-service" name="service" required>
                 <option value="">Choose a service</option>
-                <option value="Salon Grooming Waitlist">Salon Groom (coming soon &mdash; join the waiting list)</option>
+                <option value="In-Salon Grooming">In-Salon Grooming &mdash; now booking</option>
                 <option value="In-Home Grooming">In-Home Groom, 20 lb and under &mdash; now booking</option>
                 <option value="Drop-In Care">Drop-In Care &mdash; now booking (ears, teeth, nails)</option>
                 <option value="Ask a Groomer Lessons">Learn to Groom at Home &mdash; now booking</option>
@@ -200,6 +229,35 @@
                 <option value="Book For Your Salon">Book For Your Salon</option>
                 <option value="Not sure, please advise">Not sure, please advise</option>
               </select>
+            </div>
+            <div class="field salon-location-field" id="salon-location-wrap" hidden>
+              <p class="sub-legend salon-loc-label">Preferred Salon Location</p>
+              <div class="salon-loc-choices" role="radiogroup" aria-label="Preferred Salon Location">
+                <label><input type="radio" name="salonLocation" value="Pet Perfect Pet Salon — Eagle Mountain, UT"><span><strong>Pet Perfect Pet Salon</strong><small>Eagle Mountain, UT</small></span></label>
+                <label><input type="radio" name="salonLocation" value="Pet Perfect Pet Salon — Pleasant Grove, UT"><span><strong>Pet Perfect Pet Salon</strong><small>Pleasant Grove, UT</small></span></label>
+                <label><input type="radio" name="salonLocation" value="Either Pet Perfect location / first available"><span><strong>Either Pet Perfect location / first available</strong></span></label>
+              </div>
+              <div class="pp-avail">
+                <p class="pp-avail-title">Available Days by Location</p>
+                <div class="pp-avail-loc">
+                  <p class="pp-avail-city">Eagle Mountain, UT</p>
+                  <p class="pp-avail-days"><strong>December:</strong> Thu 31</p>
+                  <p class="pp-avail-days"><strong>January:</strong> 4, 6, 8, 15, 29</p>
+                  <p class="pp-avail-hours">Salon hours: Mon&ndash;Fri, 7 AM&ndash;5 PM</p>
+                  <a class="btn btn-primary btn-sm" href="https://booking.moego.pet/ol/PetPerfectGroomingEagleMountain/book" target="_blank" rel="noopener">Book Online (MoeGo) &mdash; Eagle Mountain</a>
+                </div>
+                <div class="pp-avail-loc">
+                  <p class="pp-avail-city">Pleasant Grove, UT</p>
+                  <p class="pp-avail-days"><strong>December:</strong> Mon 28, Tue 29, Wed 30</p>
+                  <p class="pp-avail-days"><strong>January:</strong> 5, 7, 11, 12, 13, 14, 18, 19, 20, 21, 25, 26, 27, 28</p>
+                  <p class="pp-avail-hours">Salon hours: Mon&ndash;Fri, 8:30 AM&ndash;5 PM</p>
+                  <a class="btn btn-primary btn-sm" href="https://booking.moego.pet/ol/PetPerfect/book" target="_blank" rel="noopener">Book Online (MoeGo) &mdash; Pleasant Grove</a>
+                </div>
+                <p class="pp-avail-note">You can book with me directly, or book online through Pet Perfect&rsquo;s MoeGo booking &mdash; just ask for <strong>Jessica Jean</strong> or select me as your groomer.</p>
+                <p class="pp-avail-note pp-site-note">You can also book online directly with Pet Perfect Pet Salon: <a href="https://petperfectpetgrooming.com/" target="_blank" rel="noopener noreferrer">petperfectpetgrooming.com</a></p>
+              </div>
+            </div>
+            <div class="field">
               <p class="field-note">Booking a home lesson? <a href="/learn-to-groom/#travel-fee">Check the travel fee for your zip code</a>.</p>
             </div>
             <div class="field"><label for="f-date">Preferred day / time <span class="opt">(optional)</span></label><input id="f-date" name="preferred" placeholder="e.g. Weekday mornings"></div>
@@ -340,7 +398,7 @@
           </div>
 
           <button class="btn btn-primary btn-lg btn-block" type="submit" id="book-submit">Send Request</button>
-          <p class="form-hint" id="form-status" role="status" aria-live="polite">Now booking: in-home grooming, Drop-In Care, and home lessons. Salon grooming is coming soon. Prefer to talk? Call or text (801) 577-6782.</p>
+          <p class="form-hint" id="form-status" role="status" aria-live="polite">Now booking: in-salon grooming, in-home grooming, Drop-In Care, and home lessons. Prefer to talk? Call or text (801) 577-6782.</p>
           </div>
           </div>
         </form>
@@ -361,7 +419,7 @@
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="/about/">About</a></li><li><a href="/#services">Services</a></li><li><a href="/learn-to-groom/">Learn to Groom</a></li><li><a href="/#pricing">Pricing &amp; Policies</a></li><li><a href="/salon-prices.html">In-Salon Prices</a></li><li><a href="/supplies/">Supplies</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/#gallery">Gallery</a></li><li><a href="/#fill-in">Fill-in for Salons</a></li><li><a href="/#faq">FAQ</a></li></ul>
+        <ul><li><a href="/about/">About</a></li><li><a href="/#services">Services</a></li><li><a href="/learn-to-groom/">Learn to Groom</a></li><li><a href="/#pricing">Pricing &amp; Policies</a></li><li><a href="/supplies/">Supplies</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/#gallery">Gallery</a></li><li><a href="/#fill-in">Fill-in for Salons</a></li><li><a href="/#faq">FAQ</a></li></ul>
       </div>
       <div>
         <h4>Contact</h4>

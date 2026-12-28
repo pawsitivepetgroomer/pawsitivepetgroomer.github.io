@@ -81,12 +81,47 @@
     return /drop-?in/i.test(service || '');
   }
 
-  // Only salon grooming is a waiting list. In-home grooming and home lessons
-  // are open for booking requests.
+  // Salon grooming is no longer a waiting list: in-salon grooming is now
+  // booking at Pet Perfect Pet Salon in Eagle Mountain and Pleasant Grove.
   function isWaitlistGroom(service) {
+    return false;
+  }
+
+  // In-salon grooming (also matches the old "Salon Grooming Waitlist" links).
+  function isSalonGroom(service) {
     var s = String(service || '').toLowerCase();
     if (/fill-?in|book for your salon/.test(s)) return false;
     return /salon/.test(s);
+  }
+
+  var SALON_LOCATIONS = {
+    'eagle-mountain': 'Pet Perfect Pet Salon — Eagle Mountain, UT',
+    'eaglemountain': 'Pet Perfect Pet Salon — Eagle Mountain, UT',
+    'em': 'Pet Perfect Pet Salon — Eagle Mountain, UT',
+    'pleasant-grove': 'Pet Perfect Pet Salon — Pleasant Grove, UT',
+    'pleasantgrove': 'Pet Perfect Pet Salon — Pleasant Grove, UT',
+    'pg': 'Pet Perfect Pet Salon — Pleasant Grove, UT',
+    'pet-perfect': 'Either Pet Perfect location / first available',
+    'petperfect': 'Either Pet Perfect location / first available',
+    'either': 'Either Pet Perfect location / first available',
+    'any': 'Either Pet Perfect location / first available'
+  };
+
+  // Service asked for in the link, used by Quick Profile (which has no service menu).
+  var linkedService = '';
+
+  function salonLocationValue(form) {
+    return val(form, isQuick(form) ? 'quickSalonLocation' : 'salonLocation');
+  }
+
+  function updateSalonLocationUi(form) {
+    var quick = isQuick(form);
+    var det = form.querySelector('#salon-location-wrap');
+    if (det) det.hidden = quick || !isSalonGroom(val(form, 'service'));
+    var q = form.querySelector('#quick-salon-location-wrap');
+    if (q) q.hidden = !quick;
+    var tag = form.querySelector('#quick-salon-tag');
+    if (tag) tag.hidden = !(quick && isSalonGroom(linkedService));
   }
 
   function isOpenService(service) {
@@ -120,12 +155,12 @@
         status.textContent = 'Drop-In Care is now booking. I will get back to you to set up a visit. Prefer to talk? Call or text ' + PHONE + '.';
       }
       if (hint) hint.textContent = 'Drop-In Care is for small dogs, 20 lb and under, and is now booking.';
-    } else if (isWaitlistGroom(service)) {
-      if (submit) submit.textContent = 'Join the Waiting List';
+    } else if (isSalonGroom(service)) {
+      if (submit) submit.textContent = 'Request In-Salon Grooming';
       if (status && !status.dataset.busy) {
-        status.textContent = 'Salon grooming is coming soon. This form adds you to the waiting list. Prefer to talk? Call or text ' + PHONE + '.';
+        status.textContent = 'In-salon grooming is now booking. Pick your preferred salon location, and I will get back to you to confirm your day and time. Prefer to talk? Call or text ' + PHONE + '.';
       }
-      if (hint) hint.textContent = 'Salon grooming is coming soon — this form adds you to the waiting list.';
+      if (hint) hint.textContent = 'In-salon grooming is now booking for all breeds and sizes at Pet Perfect Pet Salon in Eagle Mountain and Pleasant Grove.';
     } else if (isOpenService(service)) {
       if (submit) submit.textContent = 'Request a Visit';
       if (status && !status.dataset.busy) {
@@ -135,13 +170,18 @@
     } else {
       if (submit) submit.textContent = 'Send Request';
       if (status && !status.dataset.busy) {
-        status.textContent = 'Now booking: in-home grooming, Drop-In Care, and home lessons. Salon grooming is coming soon. Prefer to talk? Call or text ' + PHONE + '.';
+        status.textContent = 'Now booking: in-salon grooming, in-home grooming, Drop-In Care, and home lessons. Prefer to talk? Call or text ' + PHONE + '.';
       }
-      if (hint) hint.textContent = 'In-home grooming, Drop-In Care, and home lessons are now booking. Salon grooming is coming soon.';
+      if (hint) hint.textContent = 'In-salon grooming, in-home grooming, Drop-In Care, and home lessons are now booking.';
     }
+    updateSalonLocationUi(form);
   }
 
   function preselectFromQuery(form) {
+    preselectSalon(form);
+  }
+
+  function preselectSalon(form) {
     var params = new URLSearchParams(window.location.search || '');
     var wanted = params.get('service') || '';
     var sel = form.elements.service;
@@ -152,10 +192,28 @@
     };
     var alias = aliases[wanted.toLowerCase()];
     if (alias) wanted = alias;
+    linkedService = wanted;
+    if (isSalonGroom(wanted)) wanted = 'In-Salon Grooming';
     var match = Array.prototype.find.call(sel.options, function (o) {
       return o.value === wanted || o.value.toLowerCase().indexOf(wanted.toLowerCase()) !== -1;
     });
     if (match) sel.value = match.value;
+    var loc = (params.get('location') || '').trim().toLowerCase();
+    var locLabel = SALON_LOCATIONS[loc] || '';
+    if (!locLabel && loc) {
+      if (/pleasant/.test(loc)) locLabel = SALON_LOCATIONS['pleasant-grove'];
+      else if (/eagle/.test(loc)) locLabel = SALON_LOCATIONS['eagle-mountain'];
+      else if (/perfect|either/.test(loc)) locLabel = SALON_LOCATIONS['either'];
+    }
+    if (locLabel) {
+      ['salonLocation', 'quickSalonLocation'].forEach(function (name) {
+        form.querySelectorAll('input[name="' + name + '"]').forEach(function (el) {
+          if (el.value === locLabel) el.checked = true;
+        });
+      });
+      if (!sel.value && isSalonGroom('salon')) sel.value = 'In-Salon Grooming';
+      if (!linkedService) linkedService = 'In-Salon Grooming';
+    }
   }
 
   function isAllowedImage(file) {
@@ -362,6 +420,7 @@
       'Coat: ' + payload.coat,
       'Size: ' + payload.size,
       'Service: ' + payload.service,
+      'Preferred salon location: ' + (payload.salonLocation || (isSalonGroom(payload.service) ? 'Not selected' : 'Not applicable')),
       'Preferred day/time: ' + payload.preferred,
       'Needs: ' + (payload.flags || []).join(', '),
       'Medical awareness: ' + (payload.medicalFlags || []).join(', '),
@@ -635,6 +694,7 @@
     updateRabiesUi(form);
     updateServiceUi(form);
     updateWizardUi(form);
+    updateSalonLocationUi(form);
   }
 
   function formatDate(value) {
@@ -652,6 +712,7 @@
       if (payload.petName) parts.push('Dog: ' + payload.petName);
       if (payload.breed) parts.push('Breed: ' + payload.breed);
       if (payload.quickNote) parts.push('What they need help with: ' + payload.quickNote);
+      if (payload.salonLocation) parts.push('Preferred salon location: ' + payload.salonLocation);
       return parts.join(' | ');
     }
     if (payload.size) parts.push('Size: ' + payload.size);
@@ -672,6 +733,7 @@
     if (payload.photoLabels && payload.photoLabels.length) {
       parts.push('Photos sent, in order: ' + payload.photoLabels.map(function (l, i) { return (i + 1) + ') ' + l; }).join('; '));
     }
+    if (payload.salonLocation) parts.push('Preferred salon location: ' + payload.salonLocation);
     if (payload.agreementAccepted === 'Yes') parts.push('Grooming Agreement: Accepted');
     return parts.join(' | ');
   }
@@ -719,7 +781,7 @@
     preselectFromQuery(form);
     updateServiceUi(form);
     var sel = form.elements.service;
-    if (sel) sel.addEventListener('change', function () { updateServiceUi(form); });
+    if (sel) sel.addEventListener('change', function () { updateServiceUi(form); updateSalonLocationUi(form); });
 
     document.querySelectorAll('[data-service]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -801,6 +863,7 @@
     if (coatSel) coatSel.addEventListener('change', function () { updateCoatDesc(form); });
     updateCoatDesc(form);
     updateProfileUi(form, photosEnabled);
+    updateSalonLocationUi(form);
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -839,7 +902,8 @@
       var quick = isQuick(form);
       var petName = quick ? val(form, 'quickPetName') : (val(form, 'petName') || val(form, 'dog'));
       var breed = quick ? val(form, 'quickBreed') : val(form, 'breed');
-      var service = quick ? '' : val(form, 'service');
+      var service = quick ? (isSalonGroom(linkedService) ? 'In-Salon Grooming' : '') : val(form, 'service');
+      var salonLocation = (quick || isSalonGroom(service)) ? salonLocationValue(form) : '';
 
       if (!name) fail(form.elements.name);
       if (phone.replace(/\D/g, '').length < 10) fail(form.elements.phone);
@@ -906,8 +970,9 @@
         weight: quick ? '' : val(form, 'weight'),
         coat: quick ? '' : val(form, 'coat'),
         size: quick ? '' : val(form, 'size'),
-        service: quick ? 'Quick Profile inquiry' : service,
-        serviceText: quick ? 'Quick Profile inquiry' : service,
+        service: quick ? (service || 'Quick Profile inquiry') : service,
+        serviceText: quick ? (service || 'Quick Profile inquiry') : service,
+        salonLocation: salonLocation,
         preferred: quick ? '' : val(form, 'preferred'),
         flags: quick ? [] : flags(form),
         medicalFlags: quick ? [] : medicalFlags(form),
@@ -950,8 +1015,8 @@
           var ref = data && data.ref ? ' Your reference is ' + data.ref + '.' : '';
           if (isDropIn(service)) {
             status.textContent = 'Thanks! I got your Drop-In Care request and will be in touch to set up a visit.' + ref + ' You can also call or text ' + PHONE + '.';
-          } else if (isWaitlistGroom(service)) {
-            status.textContent = 'Thanks! You’re on the waitlist.' + ref + ' I’ll be in touch when a spot opens. You can also call or text ' + PHONE + '.';
+          } else if (isSalonGroom(service)) {
+            status.textContent = 'Thanks! I got your in-salon grooming request and will get back to you to confirm your day, time, and location.' + ref + ' You can also call or text ' + PHONE + '.';
           } else {
             status.textContent = 'Thanks! I got your request and will get back to you soon.' + ref + ' You can also call or text ' + PHONE + '.';
           }
@@ -983,7 +1048,7 @@
         return;
       }
 
-      var subject = quick ? ('Quick Profile inquiry: ' + name) : ((isDropIn(service) ? 'Drop-In Care request: ' : (isWaitlistGroom(service) ? 'Waitlist request: ' : 'Request: ')) +
+      var subject = quick ? ((service ? service + ' ' : '') + 'Quick Profile inquiry: ' + name) : ((isDropIn(service) ? 'Drop-In Care request: ' : (isWaitlistGroom(service) ? 'Waitlist request: ' : 'Request: ')) +
         petName + ' (' + service + ')');
       var photosOmitted = photoCount > 0;
       window.location.href = 'mailto:' + encodeURIComponent(cfg.email) +

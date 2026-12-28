@@ -1524,3 +1524,43 @@ a.profile-choice{text-decoration:none}
   font-size: .92rem;
 }
 .care-agreement-error[hidden] { display: none !important; }
+
+/* In-salon booking locations (Salon Pet-Grooming card) */
+.salon-locs{margin:2px 0 12px}
+.salon-locs-title{margin:0 0 6px !important;font-size:.98rem !important;font-weight:700;color:var(--forest)}
+.salon-locs ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.salon-locs li a{display:block;padding:9px 12px;border-radius:12px;background:var(--sage-soft,#E6EFE6);border:1px solid rgba(47,74,63,.12);text-decoration:none;color:var(--ink)}
+.salon-locs li a:hover,.salon-locs li a:focus-visible{border-color:var(--forest)}
+.salon-locs strong{display:block;color:var(--forest);font-size:.98rem;line-height:1.3}
+.salon-locs span{display:block;font-size:.88rem;color:var(--muted)}
+.opt-card .salon-est{font-size:.9rem}
+.opt-card .text-link{display:block;margin-top:8px}
+.salon-location-field{margin-top:4px}
+.salon-quick-tag{margin:0 0 8px !important}
+.salon-quick-tag .open-tag{display:inline-block}
+.salon-loc-label{display:block;margin:0 0 8px;font-weight:700}
+.salon-loc-choices{display:grid;gap:8px}
+.salon-loc-choices label{position:relative;display:block;cursor:pointer}
+.salon-loc-choices input{position:absolute;opacity:0;inset:0;margin:0}
+.salon-loc-choices span{display:block;padding:10px 14px;border-radius:14px;border:1.5px solid rgba(47,74,63,.18);background:#fff;line-height:1.3}
+.salon-loc-choices strong{display:block;color:var(--forest);font-size:.98rem}
+.salon-loc-choices small{display:block;color:var(--muted);font-size:.86rem}
+.salon-loc-choices input:checked+span{background:var(--sage-soft,#E6EFE6);border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.salon-loc-choices input:focus-visible+span{outline:3px solid var(--terra);outline-offset:2px}
+
+/* Pet Perfect availability by location */
+.pp-name{margin:4px 0 8px !important;font-size:1.05rem !important}
+.pp-avail{margin:6px 0 12px;padding:12px;border-radius:16px;background:var(--cream-2,#FBF6EE);border:1px solid rgba(47,74,63,.10)}
+.pp-avail-title{margin:0 0 8px !important;font-size:.8rem !important;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--forest)}
+.pp-avail-loc{padding:10px 12px;border-radius:12px;background:#fff;border:1px solid rgba(47,74,63,.10)}
+.pp-avail-loc + .pp-avail-loc{margin-top:8px}
+.pp-avail-city{margin:0 0 4px !important;font-weight:700;color:var(--forest);font-size:1rem !important}
+.pp-avail-days{margin:0 !important;font-size:.93rem !important;line-height:1.45;color:var(--ink)}
+.pp-avail-hours{margin:3px 0 8px !important;font-size:.84rem !important;color:var(--muted)}
+.pp-avail .btn{display:inline-block;white-space:normal;text-align:center;max-width:100%}
+.pp-avail-note{margin:8px 0 0 !important;font-size:.88rem !important;color:var(--ink)}
+.pp-profile-lead{margin:4px 0 8px !important;font-size:.92rem !important;color:var(--muted)}
+.salon-prices-page .pp-avail{max-width:560px;margin:0 auto 18px;text-align:left}
+.pp-contact-line{margin:8px 0 0 !important;font-size:.9rem !important;color:var(--muted)}
+.pp-site-note{margin-top:6px !important}
+.pp-site-note a{font-weight:700;color:var(--forest);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}

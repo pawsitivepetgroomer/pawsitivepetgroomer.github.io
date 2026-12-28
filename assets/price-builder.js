@@ -56,7 +56,7 @@
     var salon = state.where === 'salon';
     $('pb-where').innerHTML =
       radio('where', 'home', 'At your home', 'Small dogs, 20 lb and under. Now booking.', state.where === 'home') +
-      radio('where', 'salon', 'Salon grooming', 'All sizes. Salon grooming is coming soon, so you would join the waiting list.', salon);
+      radio('where', 'salon', 'Salon grooming', 'All sizes. In-salon grooming is now booking.', salon);
     $('pb-size').innerHTML = sizes().map(function (s) { return radio('size', s.id, s.name, s.hint, state.size === s.id); }).join('');
     $('pb-size-hint').textContent = state.where === 'home'
       ? 'In-home grooming is for dogs 20 lb and under. For a bigger dog, choose \u201cSalon grooming.\u201d'
@@ -81,14 +81,14 @@
     var plus = r[2] === 'plus';
     var rangeTxt = money(r[0]) + '\u2013' + money(r[1]) + (plus ? '+' : '');
     $('pb-out').innerHTML =
-      '<span class="pb-status">Salon grooming is coming soon</span>' +
+      '<span class="pb-status">In-salon grooming is now booking</span>' +
       '<h2>Your estimate</h2>' +
       '<p class="pb-size-label">' + esc(size.name) + ' dog</p>' +
       '<p class="pb-price">' + rangeTxt + ' <small class="pb-est">estimated</small></p>' +
       '<p class="pb-note"><strong>Estimated starting range.</strong> Final price depends on size, coat condition, and behavior.</p>' +
       (plus ? '<p class="pb-note">The &ldquo;+&rdquo; means the price can go higher, depending on size and coat condition.</p>' : '') +
-      '<p class="pb-note pb-wait"><strong>Salon grooming is coming soon.</strong> Join the waiting list and you&rsquo;ll be first to know.</p>' +
-      '<div class="pb-cta"><a class="btn btn-primary btn-sm" href="/index.html#book">Join the waiting list</a><a class="btn btn-ghost btn-sm" href="sms:+18015776782">Text (801) 577-6782</a></div>';
+      '<p class="pb-note pb-wait"><strong>In-salon grooming is now booking</strong> at Pet Perfect Pet Salon in Eagle Mountain and Pleasant Grove.</p>' +
+      '<div class="pb-cta"><a class="btn btn-primary btn-sm" href="/profile/?mode=detailed&amp;service=In-Salon+Grooming">Book In-Salon</a><a class="btn btn-ghost btn-sm" href="sms:+18015776782">Text (801) 577-6782</a></div>';
   }
 
   function result() {
