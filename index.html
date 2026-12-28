@@ -33,6 +33,17 @@
     "image": "assets/img/doodle.webp"
   }
   </script>
+  <style>
+    .sheartrust-section{padding:clamp(36px,5vw,60px) 0;background:var(--cream)}
+    .sheartrust-card{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:clamp(26px,4vw,42px);background:var(--teal-soft);border:1px solid rgba(59,126,121,.22);border-radius:var(--radius);box-shadow:var(--shadow-s)}
+    .sheartrust-card h2{font-size:clamp(1.9rem,3.5vw,2.5rem);margin-bottom:.35em}
+    .sheartrust-card p{margin:0;max-width:900px;color:var(--ink);text-wrap:pretty}
+    .sheartrust-card .btn{flex:none;white-space:nowrap;background:var(--forest);color:#fff}
+    .sheartrust-card .btn:hover{background:var(--forest-2);color:#fff}
+    @media (max-width:760px){
+      .sheartrust-card{flex-direction:column;align-items:flex-start;gap:22px}
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -179,6 +190,19 @@
           <p>In 2015 I created and taught DIY grooming classes for dog owners through the University of Utah's continuing education programs:</p>
           <div class="class-pills"><span>DIY Grooming for Pet Owners</span><span>Ask a Groomer</span></div>
           <p class="small">I still love teaching owners. My private <a href="learn-to-groom/">home lessons</a> help you learn to care for and groom your own dog.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHEAR TRUST -->
+    <section class="sheartrust-section" id="shear-trust" aria-labelledby="shear-trust-title">
+      <div class="container">
+        <div class="sheartrust-card">
+          <div>
+            <h2 id="shear-trust-title">Shear Trust</h2>
+            <p>Jessica's nationwide network connecting groomers, salons, schools, and continuing education across all 50 states—students, grads, continuing groomers, and veteran groomers all in one community.</p>
+          </div>
+          <a class="btn" href="http://sheartrust.com/" target="_blank" rel="noopener noreferrer">Visit Shear Trust</a>
         </div>
       </div>
     </section>
@@ -495,7 +519,7 @@
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="/about/">About</a></li><li><a href="#services">Services</a></li><li><a href="learn-to-groom/">Learn to Groom</a></li><li><a href="#pricing">Pricing &amp; Policies</a></li><li><a href="salon-prices.html">In-Salon Prices</a></li><li><a href="supplies/">Supplies</a></li><li><a href="reviews/">Reviews</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#fill-in">Fill-in for Salons</a></li><li><a href="#faq">FAQ</a></li></ul>
+        <ul><li><a href="/about/">About</a></li><li><a href="#services">Services</a></li><li><a href="learn-to-groom/">Learn to Groom</a></li><li><a href="#pricing">Pricing &amp; Policies</a></li><li><a href="salon-prices.html">In-Salon Prices</a></li><li><a href="supplies/">Supplies</a></li><li><a href="reviews/">Reviews</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#fill-in">Fill-in for Salons</a></li><li><a href="http://sheartrust.com/" target="_blank" rel="noopener noreferrer">Shear Trust</a></li><li><a href="#faq">FAQ</a></li></ul>
       </div>
       <div>
         <h4>Contact</h4>
